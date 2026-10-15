@@ -23,6 +23,7 @@ import etherscanDark from "../../assets/etherscan/etherscan-logo-circle.svg";
 import lunarcrushLogo from "../../assets/lunarcrush/LunarCrush.png";
 import legalzoomLogo from "../../assets/legalzoom/LegalZoom.jpeg";
 import mercuryLogo from "../../assets/mercury/mercury_bank.png";
+import fluidRwaLogo from "../../assets/FluidRWA/FluidRWA_white_icon.png";
 
 // Birdeye (birdeye.so) has no Simple Icons logo, so we use the official brand
 // assets: the dark-ink mark on light surfaces and the green app-tile on dark.
@@ -55,6 +56,11 @@ const HeliusIcon = () => (
 // asset serves both.
 const JupiterIcon = ({ className }) => (
   <img src={jupiterMark} alt="Jupiter" className={`${className} object-contain`} />
+);
+
+
+const FluidRWAIcon = ({ className }) => (
+  <img src={fluidRwaLogo} alt="Fluid RWA" className={`${className} object-contain`} />
 );
 
 const HardhatIcon = ({ className}) => (
@@ -99,6 +105,7 @@ const techStack = [
   { name: "Visa", Icon: VisaIcon, hideLabel: true, href: "https://visa.com/" },
   { name: "American Express", Icon: AmexIcon, hideLabel: true, href: "https://www.americanexpress.com/" },
   { name: "Mastercard", Icon: MastercardIcon, href: "https://www.mastercard.com/" },
+  { name: "FluidRWA", Icon: FluidRWAIcon, href: "https://www.fluidrwa.com/" },
 ];
 
 const TechStack = () => {

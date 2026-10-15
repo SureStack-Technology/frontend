@@ -23,7 +23,7 @@ const TeamMemberCard = ({ member, onClick }) => {
             {member.image ? (
                 <img src={urlFor(member.image).url()} 
                      alt={member.name} 
-                     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                     className={`absolute inset-x-0 m-auto w-full h-full object-contain transition-opacity duration-500 ${
                         isHovered && member.alt_image ? 'opacity-0' : 'opacity-100'
                      }`}
                 />
@@ -38,7 +38,7 @@ const TeamMemberCard = ({ member, onClick }) => {
             {member.alt_image && (
                 <img src={urlFor(member.alt_image).url()} 
                      alt={member.name} 
-                     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                     className={`absolute inset-x-0 m-auto w-full h-full object-contain transition-opacity duration-500 ${
                         isHovered ? 'opacity-100' : 'opacity-0'
                      }`}
                 />
@@ -83,7 +83,7 @@ const Team = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {postData.map((member, index) => (
             <TeamMemberCard key={index} member={member} onClick={setSelectedMember} />
           ))}
