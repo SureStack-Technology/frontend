@@ -38,3 +38,19 @@ Promotional marketing site + protected dashboard for SureStack (crypto risk anal
 - Tailwind utility classes only; no inline `style={{}}`.
 - Keep state local where possible; use Zustand only for cross-cutting concerns.
 - Never commit `dist/`, `build/`, `node_modules/`, or `studio/node_modules/`.
+
+## GitHub & Git Workflow
+
+### Branch Naming
+- Use a short branch name of at most three words, separated by hyphens (e.g., `feature/login-fix`).
+- Always create a new feature branch from `main` or `master` before writing code.
+
+### Commits and Pull Requests
+- Use conventional commit-style messages (e.g., `feat: add auth service` or `fix: handle null token`).
+- PR titles must follow the format: `[<project_name>] <Title>`.
+- Always verify code quality before pushing.
+
+### GitHub Automation Actions
+- Run `open code GitHub install` locally if you need to re-verify the OpenCode GitHub App link.
+- To trigger an issue explanation from a GitHub thread, use the command: `/OC explain this issue`.
+- To invoke a code review inside a Pull Request, use the command: `/OC @reviewer`.
