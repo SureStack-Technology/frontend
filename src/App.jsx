@@ -14,12 +14,16 @@ import Team from "./components/sections/Team";
 import Blog from "./components/sections/Blog";
 import EarlyBird from "./components/sections/EarlyBird";
 import Contact from "./components/sections/Contact";
+import IndustryReport from "./components/sections/IndustryReport";
 import TechStack from "./components/sections/TechStack";
 import Footer from "./components/sections/Footer";
 import Dashboard from './components/sections/Dashboard';
 import Documents from './components/sections/Documents';
 import Values from './components/sections/Values';
 import Pricing from './components/sections/Pricing';
+
+import UserMaintenance from './pages/UserMaintenance';
+import NotFound from './pages/NotFound';
 
 import useAuthStore from './stores/useAuthStore';
 
@@ -39,41 +43,62 @@ const PrivateRoute = ({ element: Element }) => {
     <Navigate to="/" state={{ from: location }} replace />
   );
 };
+
+// System-role route: logged in *and* holding the `system` role.
+const SystemRoute = ({ element: Element }) => {
+
+  const { isLoggedIn, user } = useAuthStore();
+  const location = useLocation();
+
+  if (!isLoggedIn) {
+    return <Navigate to="/" state={{ from: location }} replace />;
+  }
+
+  return user?.role === 'system' ? <Element /> : <Navigate to="/dashboard" replace />;
+};
 // ----------------------------------------
 
 // Main Landing Page Component (combines all public sections)
 const LandingPage = () => (
-    <main>
+    <>
       <SEO titleKey="seo.home_title" descriptionKey="seo.home_description" />
       <Hero />
       <Features />
+      <IndustryReport />
       {/* <Pricing/> */}
       <Team />
       <Values />
       <Blog />
-      <EarlyBird />
+      {/* <EarlyBird /> */}
       <Contact />
       <TechStack />
-    </main>
+    </>
 );
 
 const AppContent = () => {
     return (
-        <div className="relative z-10 min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-50 transition-colors duration-300">
+        <div className="relative z-10 min-h-screen text-slate-900 transition-colors duration-300 dark:text-slate-50">
 
-            <Navigation /> 
-            
-            <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route 
-                    path="/dashboard" 
-                    element={<PrivateRoute element={Dashboard} />} 
-                />
-                <Route 
-                    path="/documents" 
-                    element={<PrivateRoute element={Documents} />} 
-                />
-            </Routes>
+            <Navigation />
+
+            <main id="main-content" tabIndex={-1} className="outline-none">
+                <Routes>
+                    <Route path="/" element={<LandingPage />} />
+                    <Route
+                        path="/dashboard"
+                        element={<PrivateRoute element={Dashboard} />}
+                    />
+                    <Route
+                        path="/documents"
+                        element={<PrivateRoute element={Documents} />}
+                    />
+                    <Route
+                        path="/admin/users"
+                        element={<SystemRoute element={UserMaintenance} />}
+                    />
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </main>
 
             <Footer />
         </div>
@@ -81,7 +106,7 @@ const AppContent = () => {
 }
 
 const App = () => {
-    
+
     const initLanguage = useLanguageStore((state) => state.init);
     const initTheme = useThemeStore((state) => state.initTheme);
     const theme = useThemeStore((state) => state.theme);
@@ -89,7 +114,7 @@ const App = () => {
     useEffect(() => {
         initLanguage();
         initTheme();
-    }, [initLanguage]);
+    }, [initLanguage, initTheme]);
 
     return (
         <HelmetProvider>

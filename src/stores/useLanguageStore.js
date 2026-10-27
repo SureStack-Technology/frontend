@@ -11,6 +11,28 @@ import zh from '../locales/zh.json';
 
 const locales = { ar, de, en, es, fr, tr, zh };
 
+const isSupported = (code) => Object.prototype.hasOwnProperty.call(locales, code);
+
+/**
+ * Merge a locale over the English base so any key that has not been
+ * translated yet still renders English copy instead of the raw key path.
+ */
+const withFallback = (code) => {
+    const base = locales.en || {};
+    const selected = locales[code] || {};
+    const merge = (a, b) => {
+        const out = { ...a };
+        Object.keys(b).forEach((key) => {
+            const value = b[key];
+            out[key] = value && typeof value === 'object' && !Array.isArray(value)
+                ? merge(a?.[key] || {}, value)
+                : value;
+        });
+        return out;
+    };
+    return merge(base, selected);
+};
+
 /**
  * 1. Check if user previously selected a language in this browser
  * 2. Detect browser language (e.g., "en-US" -> "en")
@@ -19,18 +41,22 @@ const locales = { ar, de, en, es, fr, tr, zh };
  */
 const getInitialLanguage = () => {
 
-    const saved = localStorage.getItem('app-lang');
-    if (saved) return saved;
+    if (typeof window === 'undefined') return 'en';
+
+    const saved = window.localStorage.getItem('app-lang');
+    if (saved && isSupported(saved)) return saved;
 
     const browserLang = navigator.language.split('-')[0];
     
-    return locales.includes(browserLang) ? browserLang : 'en';
+    return isSupported(browserLang) ? browserLang : 'en';
 };
+
+const initialLanguage = getInitialLanguage();
 
 const useLanguageStore = create((set, get) => ({
 
-  language: localStorage.getItem('app-lang') || 'en',
-  staticLabels: locales[localStorage.getItem('app-lang') || 'en'] || locales.en,
+  language: initialLanguage,
+  staticLabels: withFallback(initialLanguage),
   data: {
     values: [],
     features: [],
@@ -40,21 +66,29 @@ const useLanguageStore = create((set, get) => ({
   initialised: false,
 
   setLanguage: async (newLang) => {
-    
+
+    const language = isSupported(newLang) ? newLang : 'en';
+
     set({ 
-      language: newLang, 
-      staticLabels: locales[newLang],
+      language, 
+      staticLabels: withFallback(language),
       loading: true 
     });
 
-    localStorage.setItem('app-lang', newLang);
+    localStorage.setItem('app-lang', language);
+
+    // Keep the document language/direction in sync with the UI copy.
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    }
     
     // Fetch all data for the new language simultaneously
     try {
       const [values, features, advantages] = await Promise.all([
-          fetchLocalizedRecords('values','value', newLang),
-          fetchLocalizedRecords('features','feature', newLang),
-          fetchLocalizedRecords('advantages','advantage', newLang)
+          fetchLocalizedRecords('values','value', language),
+          fetchLocalizedRecords('features','feature', language),
+          fetchLocalizedRecords('advantages','advantage', language)
       ]);
 
       set({ 

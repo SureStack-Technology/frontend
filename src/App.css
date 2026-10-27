@@ -19,66 +19,81 @@
 
 /* @plugin "@tailwindcss/typography"; */
 
-
+/* ------------------------------------------------------------------
+   Theme tokens
+   Light is the base; the `.dark` class on <html> flips every token.
+   Components should prefer `dark:` utilities; these tokens back the
+   shared classes (.glass-card, .btn-primary, .field …).
+------------------------------------------------------------------ */
 :root {
   --canvas-color: #ffffff;
   --primary-cyan: #00fff0;
   --primary-blue: #0657b4;
   --primary-magenta: #ff4bd8;
-  --primary-gradient: linear-gradient(90deg, #00c9ff, #005bea);
+  --primary-gradient: linear-gradient(90deg, #0e7490, #0657b4);
   --navy-bg: #061122;
   --void-bg: #0A0C11;
   --glow-cyan: rgba(0, 255, 240, 0.42);
   --glow-blue: rgba(6, 87, 180, 0.38);
   --glow-magenta: rgba(255, 75, 216, 0.35);
-  --surface-cyan-soft: rgba(6, 87, 180, 0.22);
-  --surface-cyan-hover: rgba(6, 87, 180, 0.32);
+  --surface-cyan-soft: rgba(6, 87, 180, 0.12);
+  --surface-cyan-hover: rgba(6, 87, 180, 0.2);
   --surface-magenta-soft: rgba(255, 0, 224, 0.16);
 
-  --bg-root: var(--void-bg);
-  --bg-light: #ffffff;
-  --bg-panel: rgba(14, 25, 46, 0.6);
-  --fg-text: #E6F3FF;
-  --accent-cyan: var(--primary-cyan);
-  --accent-magenta: var(--primary-magenta);
-  --accent-blue: var(--primary-blue);
-  --glass-border: var(--glow-cyan);
-  --glass-shadow: 0 0 12px var(--glow-blue);
+  /* semantic */
+  --bg-root: #f4f8fd;
+  --bg-panel: rgba(255, 255, 255, 0.82);
+  --fg-text: #0f172a;
+  --fg-muted: #475569;
+  --line: #dbe4ee;
+  --accent-cyan: #0e7490;
+  --accent-magenta: #be185d;
+  --accent-blue: #1d4ed8;
+  --heading: #0b1220;
+  --heading-glow: none;
+  --focus-ring: #0e7490;
+  --glass-border: rgba(15, 23, 42, 0.1);
+  --glass-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
   color-scheme: light;
 }
 
-html {
-  background: var(--bg-light) !important;
-  color: #1e293b !important; /* slate-800 — readable body text in light mode */
-}
 html.dark {
+  --bg-root: var(--void-bg);
+  --bg-panel: rgba(14, 25, 46, 0.6);
+  --fg-text: #e6f3ff;
+  --fg-muted: #94a3b8;
+  --line: #1e293b;
+  --accent-cyan: var(--primary-cyan);
+  --accent-magenta: var(--primary-magenta);
+  --accent-blue: #60a5fa;
+  --heading: #eaf9ff;
+  --heading-glow: 0 0 18px rgba(0, 255, 240, 0.22);
+  --focus-ring: #22d3ee;
+  --glass-border: rgba(0, 255, 240, 0.28);
+  --glass-shadow: 0 0 22px rgba(6, 87, 180, 0.35);
   color-scheme: dark;
 }
+
+html {
+  background: var(--bg-root);
+  color: var(--fg-text);
+  scroll-padding-top: 7rem;
+}
+
 html,
 body {
   min-height: 100%;
-  /* background: var(--bg-light) !important; */
-  /* color: var(--fg-text) !important; */
   font-family: 'Inter', system-ui, sans-serif;
   overflow-x: hidden;
 }
-html.dark {
-  --canvas-color: #030712;
-  background: var(--bg-root) !important;
-}
+
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  /* background:
-    radial-gradient(circle at 18% 16%, var(--glow-magenta), transparent 55%),
-    radial-gradient(circle at 78% 22%, var(--glow-cyan), transparent 55%),
-    linear-gradient(180deg, rgba(6, 17, 34, 0.94), rgba(10, 12, 17, 0.98)); */
   pointer-events: none;
   z-index: 0;
 }
-
-
 
 @layer base {
   * {
@@ -94,10 +109,8 @@ body::before {
     font-family: 'Orbitron', sans-serif;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--accent-cyan);
-    text-shadow:
-      0 0 14px var(--glow-cyan),
-      0 0 28px var(--glow-magenta);
+    color: var(--heading);
+    text-shadow: var(--heading-glow);
   }
 
   .form-label {
@@ -113,6 +126,13 @@ body::before {
 
   code {
     font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
@@ -141,5 +161,125 @@ body::before {
 
   .holo-glow {
     box-shadow: 0 0 22px var(--glow-blue);
+  }
+}
+
+@layer components {
+  /* Primary CTA — contrast-safe in both themes (5.3:1 light, 12:1 dark). */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.6rem;
+    border: 1px solid transparent;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    background: #0e7490;
+    color: #ffffff;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: #155e75;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  html.dark .btn-primary {
+    background: #22d3ee;
+    color: #04121a;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+  }
+
+  html.dark .btn-primary:hover {
+    background: #67e8f9;
+    box-shadow: 0 0 26px rgba(34, 211, 238, 0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.6rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  html.dark .btn-secondary {
+    background: rgba(51, 65, 85, 0.65);
+    color: #e2e8f0;
+    border-color: #334155;
+  }
+
+  html.dark .btn-secondary:hover {
+    background: rgba(71, 85, 105, 0.8);
+  }
+
+  /* Form controls */
+  .field {
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field::placeholder {
+    color: #94a3b8;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: #0e7490;
+    box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.22);
+  }
+
+  html.dark .field {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+
+  html.dark .field::placeholder {
+    color: #64748b;
+  }
+
+  html.dark .field:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+  }
+
+  /* Inner card on top of a glass surface */
+  .panel {
+    border-radius: 0.75rem;
+    background: #ffffff;
+    border: 1px solid #dbe4ee;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  html.dark .panel {
+    background: #0f172a;
+    border-color: #1e293b;
+    box-shadow: none;
   }
 }

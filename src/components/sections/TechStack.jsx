@@ -69,8 +69,8 @@ const HardhatIcon = ({ className}) => (
 
 const EtherscanIcon = ({ className}) => (
   <>
-  <img src={etherscanLight} alt="Etherscan" className={`${className} block dark:hidden object-contain`} />
-  <img src={etherscanDark} alt="Etherscan" className={`${className} hidden dark:block object-contain`} />
+  <img src={etherscanDark} alt="Etherscan" className={`${className} block dark:hidden object-contain`} />
+  <img src={etherscanLight} alt="Etherscan" className={`${className} hidden dark:block object-contain`} />
   </>
 );
 
@@ -82,8 +82,10 @@ const LegalZoomIcon = ({ className}) => (
   <img src={legalzoomLogo} alt="LegalZoom" className={`${className} object-contain`} />
 );
 
-const MercuryBankIcon = ({ className}) => (
-  <img src={mercuryLogo} alt="MercuryBank" className={`${className} object-contain`} />
+// The Mercury mark ships as white-on-transparent, so it is inverted to read on
+// the light theme and left untouched on dark.
+const MercuryBankIcon = ({ className }) => (
+  <img src={mercuryLogo} alt="MercuryBank" className={`${className} object-contain invert dark:invert-0`} />
 );
 
 // Core technologies powering the SureStack app. `color="default"` renders each
@@ -124,24 +126,27 @@ const TechStack = () => {
           </p>
         </div>
 
-        {/* <div className="flex flex-wrap justify-center gap-6"> */}
-        <div className="grid grid-cols-6 gap-6 justify-items-center">
+        <div className="grid grid-cols-3 justify-items-center gap-4 sm:grid-cols-4 sm:gap-6 lg:grid-cols-6">
           {techStack.map(({ name, Icon, hideLabel, href }) => (
             <a key={name}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
               title={name}
-              aria-label={`${name} — opens in a new tab`}
-              className="group flex flex-col items-center justify-center w-32 h-32 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-500 backdrop-blur-sm hover:border-cyan-400 hover:shadow-neon-safe focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all duration-300">
+              className="group flex aspect-square w-full max-w-[8rem] flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/70 p-3 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/60 hover:shadow-neon-safe dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-cyan-400/60">
               <Icon
                 color="default"
-                className="w-11 h-11 transition-transform duration-300 group-hover:scale-110"
-                aria-label={name} />
-              {!hideLabel && (
-                <span className="text-sm font-subheading font-semibold text-slate-300 dark:text-slate-300">
-                  {name}
-                </span>
+                className="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-110"
+                aria-hidden="true" />
+              {hideLabel ? (
+                <span className="sr-only">{name} — opens in a new tab</span>
+              ) : (
+                <>
+                  <span className="text-center text-xs font-subheading font-semibold leading-tight text-slate-700 sm:text-sm dark:text-slate-300">
+                    {name}
+                  </span>
+                  <span className="sr-only">— opens in a new tab</span>
+                </>
               )}
             </a>
           ))}

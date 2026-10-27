@@ -1,8 +1,9 @@
 import React from 'react';
-import { X, Check, Play } from 'lucide-react';
+import { X } from 'lucide-react';
 import { FaLinkedin } from "react-icons/fa";
 import { client } from "../../sanity.js";
 import { createImageUrlBuilder } from '@sanity/image-url';
+import Modal from './Modal';
 
 const builder = createImageUrlBuilder(client);
 function urlFor(source) {
@@ -11,7 +12,7 @@ function urlFor(source) {
 
 const PortableText = ({ blocks }) => {
   return blocks.map((block, i) => (
-    <p key={i} className="text-white leading-relaxed">
+    <p key={i} className="leading-relaxed text-slate-600 dark:text-slate-300">
       {block.children.map((child, j) => (
         <span key={j}>
           {child.text}
@@ -23,51 +24,54 @@ const PortableText = ({ blocks }) => {
 
 const TeamMemberModal = ({ member, onClose }) => {
 
-  if (!member) return null;
-
   return (
-    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50" onClick={onClose}>
-      <div className="bg-slate-800 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-        <div className="p-8">
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-center">
+    <Modal isOpen={!!member} onClose={onClose} labelledBy="team-member-name" className="max-w-2xl">
+      {member && (
+        <div className="p-6 sm:p-8">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div className="flex items-center gap-5">
               {member.image ?
-              <img src={urlFor(member.image).url()} alt={member.name} className="w-24 h-24 rounded-full object-cover mr-6" /> : 
-              <img src={"https://ui-avatars.com/api/?name="+member.name} alt={member.name} className="w-full h-64 object-cover" />}
+              <img src={urlFor(member.image).width(192).url()} alt={member.name} className="h-20 w-20 rounded-full object-cover" /> :
+              <img src={"https://ui-avatars.com/api/?name="+member.name} alt={member.name} className="h-20 w-20 rounded-full object-cover" />}
               <div>
-                <h3 className="text-2xl font-bold text-white mb-1">{member.name}</h3>
-                <p className="text-cyan-400 text-lg mb-2">{member.role}</p>
-                <p className="text-slate-300">{member.education}</p>
+                <h3 id="team-member-name" className="mb-1 text-2xl font-bold text-slate-900 dark:text-white">{member.name}</h3>
+                <p className="mb-2 text-lg text-cyan-700 dark:text-cyan-300">{member.role}</p>
+                <p className="text-slate-600 dark:text-slate-300">{member.education}</p>
               </div>
             </div>
-            <button onClick={onClose} className="text-slate-400 hover:text-white">
-              <X />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close profile"
+              className="rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
 
           <div className="mb-6">
-            <h4 className="text-white font-semibold mb-3">Experience</h4>
-            <p className="text-slate-300">{member.experience}</p>
+            <h4 className="mb-3 font-semibold text-slate-900 dark:text-white">Experience</h4>
+            <p className="text-slate-600 dark:text-slate-300">{member.experience}</p>
           </div>
 
           <div className="mb-6">
             {member.bio && (
               <div>
-                <h4 className="text-white font-semibold mb-3">Key Highlights</h4>
+                <h4 className="mb-3 font-semibold text-slate-900 dark:text-white">Key Highlights</h4>
                 <PortableText blocks={member.bio} />
               </div>
             )}
           </div>
 
           {member.linkedIn && (
-            <a href={member.linkedIn} target='_blank' className="inline-flex items-center text-cyan-400 hover:text-cyan-300">
-              <FaLinkedin className="w-5 h-5 mr-2" />
+            <a href={member.linkedIn} target='_blank' rel="noopener noreferrer" className="inline-flex items-center text-cyan-700 hover:text-cyan-800 dark:text-cyan-300 dark:hover:text-cyan-200">
+              <FaLinkedin className="mr-2 h-5 w-5" aria-hidden="true" />
               View LinkedIn Profile
             </a>
           )}
         </div>
-      </div>
-    </div>
+      )}
+    </Modal>
   );
 };
 

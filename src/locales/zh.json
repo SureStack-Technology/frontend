@@ -15,13 +15,16 @@
     "contact": "联系我们",
     "dashboard": "控制面板",
     "documents": "技术文档",
-    "concept": "核心概念"
+    "concept": "核心概念",
+    "state_of_play": "现状",
+    "report": "报告",
+    "users": "注册"
   },
   "hero": {
     "head1": "开启 ",
     "head2": "加密资产风险评估新纪元",
     "sub": "全球首家且唯一将实时市场波动率整合至风险评分与保险定价的平台。我们每 30 秒更新一次数据，而竞争对手仍停留在每日更新。",
-    "learn-more": "了解更多 >",
+    "learn-more": "了解更多",
     "get-started": "立即开始",
     "faster": "风险更新速度领先同行",
     "accuracy": "理赔准确率",
@@ -48,6 +51,11 @@
     "heading": "最新洞察",
     "sub": "获取我们的最新研究成果与开发进展"
   },
+  "team": {
+    "heading": "领导团队",
+    "sub": "以经过验证的资历和可靠的业绩记录实现完全透明",
+    "view_profile": "查看完整简介"
+  },
   "earlybird": {
     "heading": "与我们取得联系",
     "sub1": "有兴趣成为合作伙伴或深入了解 RISK Protocol？我们期待您的垂询。",
@@ -66,19 +74,34 @@
     "sending": "正在发送..."
   },
   "contact": {
-    "heading": "早鸟体验计划",
-    "sub": "如果您有兴趣加入我们的早期体验计划并获得专属更新与权益，请填写此表单，我们将与您联系。",
+    "heading": "联系我们",
+    "sub": "对 RISK Protocol 有疑问，或希望与我们合作？请填写此表单，我们会尽快与您联系。",
     "name": "姓名",
     "name_placeholder": "请输入您的姓名",
     "email": "电子邮箱",
     "company": "公司名称",
     "company_placeholder": "请输入您的公司名称",
-    "message": "留言内容",
+    "message": "留言",
     "message_placeholder": "请告诉我们您的目标",
-    "button": "立即加入",
+    "button": "发送消息",
     "success": "提交成功！我们将尽快与您联系。",
     "failure": "提交失败，请重试。",
     "sending": "正在发送..."
+  },
+  "report": {
+    "summary": "本报告重点介绍新兴的 Web3 安全威胁，聚焦钱包被盗、代码漏洞和社交工程，并提出持续风险情报解决方案。",
+    "heading": "获取免费行业报告",
+    "sub": "请在下方填写您的信息，我们将通过电子邮件向您发送最新的加密风险分析报告。",
+    "name_placeholder": "请输入您的姓名",
+    "success": "您的报告正在发送途中！请查看您的收件箱。",
+    "failure": "出现问题，请重试。",
+    "name": "姓名",
+    "email": "工作邮箱",
+    "button": "把报告发给我",
+    "sending": "正在发送...",
+    "bullet1": "我们的主要发现",
+    "bullet2": "安全挑战与差距",
+    "bullet3": "是否有提供解决方案的框架？"
   },
   "pricing": {
     "heading": "Surestack 保护计划",

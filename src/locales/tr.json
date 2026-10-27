@@ -15,13 +15,16 @@
     "contact": "Bağlantı",
     "dashboard": "Gösterge paneli",
     "documents": "Belgeler",
-    "concept": "kavram"
+    "concept": "kavram",
+    "state_of_play": "Mevcut Durum",
+    "report": "Rapor",
+    "users": "Kayıtlar"
   },
   "hero": {
     "head1": "Kripto Paranın Geleceği ",
     "head2": "Kripto Para Risk Değerlendirmesi",
     "sub": "Gerçek zamanlı piyasa oynaklığını risk puanlamasına ve sigorta fiyatlandırmasına entegre eden ilk ve tek platform. Rakipleri günlük olarak güncellerken, bu platform her 30 saniyede bir güncellenir.",
-    "learn-more": "Daha Fazla Bilgi Edinin >",
+    "learn-more": "Daha Fazla Bilgi Edinin",
     "get-started": "Başlayın",
     "faster": "Rakiplerden daha hızlı risk güncellemeleri",
     "accuracy": "Talep doğruluk oranı",
@@ -48,6 +51,11 @@
     "heading": "En Son Bulgular",
     "sub": "En son araştırmalarımız ve gelişmelerimizden haberdar olun"
   },
+  "team": {
+    "heading": "Yönetim Ekibi",
+    "sub": "Doğrulanmış referanslar ve kanıtlanmış geçmişlerle tam şeffaflık",
+    "view_profile": "Tam profili görüntüle"
+  },
   "earlybird": {
     "heading": "Erken Benimseme Programı",
     "sub1": "Güncellemeler ve avantajlar almak için erken benimseme programımıza katılmakla ilgileniyorsanız, lütfen bu formu doldurun ve sizinle iletişime geçeceğiz.",
@@ -66,8 +74,8 @@
     "Gönderiliyor": "Gönderiliyor..."
   },
   "contact": {
-    "heading": "Erken Benimseme Programı",
-    "sub": "Güncellemeler ve avantajlar almak için erken benimseme programımıza katılmakla ilgileniyorsanız, lütfen bu formu doldurun ve sizinle iletişime geçeceğiz.",
+    "heading": "İletişim",
+    "sub": "RISK Protocol hakkında bir sorunuz mu var veya bizimle çalışmak mı istiyorsunuz? Formu doldurun, size dönüş yapalım.",
     "name": "İsim",
     "name_placeholder": "Adınızı girin",
     "email": "E-posta",
@@ -75,10 +83,25 @@
     "company_placeholder": "Şirket adınızı girin",
     "message": "Mesaj",
     "message_placeholder": "Hedeflerinizi bize bildirin",
-    "button": "Beni kaydet",
+    "button": "Mesaj gönder",
     "success": "Başarılı! Yakında sizinle iletişime geçeceğiz.",
     "failure": "Bir sorun oluştu. Lütfen tekrar deneyin.",
     "sending": "Gönderiliyor..."
+  },
+  "report": {
+    "summary": "Bu rapor; cüzdan ele geçirme, kod güvenlik açıkları ve sosyal mühendislik odaklı yeni ortaya çıkan Web3 güvenlik tehditlerini vurguluyor ve sürekli risk istihbaratı çözümleri öneriyor.",
+    "heading": "Ücretsiz Sektör Raporunu Alın",
+    "sub": "Bilgilerinizi aşağıya girin, en güncel kripto risk analizi raporumuzu e-posta ile size gönderelim.",
+    "name_placeholder": "Adınızı girin",
+    "success": "Raporunuz yola çıktı! Gelen kutunuzu kontrol edin.",
+    "failure": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "name": "Ad",
+    "email": "İş E-postası",
+    "button": "Raporu Bana Gönder",
+    "sending": "Gönderiliyor...",
+    "bullet1": "Temel bulgularımız",
+    "bullet2": "Güvenlik zorlukları ve açıkları",
+    "bullet3": "Çözüm sunan bir çerçeve var mı?"
   },
   "pricing": {
     "heading": "Surestack Koruma Planları",

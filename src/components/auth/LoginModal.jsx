@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { X, Mail, Lock } from 'lucide-react';
 import useAuthStore from '../../stores/useAuthStore';
 import loginUser from '../../services/xanoAuthService';
+import Modal from '../common/Modal';
 
 const LoginModal = ({ isOpen, onClose }) => {
 
@@ -10,12 +11,10 @@ const LoginModal = ({ isOpen, onClose }) => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  
+
   // Get the login action from the Zustand store
   const login = useAuthStore((state) => state.login);
   const navigate = useNavigate();
-
-  if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
 
@@ -27,10 +26,10 @@ const LoginModal = ({ isOpen, onClose }) => {
 
       // 0. Login to Xano
       const { token, user } = await loginUser(email, password);
-      
+
       // 1. Store the user data and token in Zustand
-      login(user, token); 
-      
+      login(user, token);
+
       // 2. Close the modal and reset form
       onClose();
       setEmail('');
@@ -46,69 +45,84 @@ const LoginModal = ({ isOpen, onClose }) => {
     }
   };
 
-  const inputClasses = "w-full bg-slate-700/50 border border-slate-600 rounded-lg px-4 py-3 pl-10 text-white focus:outline-none focus:border-cyan-400 transition";
-
   return (
-    <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-[100]" onClick={onClose}>
-      <div className="bg-slate-800 rounded-xl max-w-sm w-full shadow-2xl border border-slate-700" onClick={e => e.stopPropagation()}>
-        <div className="p-8">
-          <div className="flex justify-between items-center mb-6">
-            <h3 className="text-2xl font-bold text-white">Login to SureStack</h3>
-            <button onClick={onClose} className="text-slate-400 hover:text-white">
-              <X />
-            </button>
+    <Modal isOpen={isOpen} onClose={onClose} labelledBy="login-title" className="max-w-sm">
+      <div className="p-6 sm:p-8">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <h3 id="login-title" className="text-2xl font-bold text-slate-900 dark:text-white">Login to SureStack</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close login dialog"
+            className="rounded-md p-1 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Email Input */}
+          <div>
+            <label htmlFor="login-email" className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Email
+            </label>
+            <div className="relative">
+              <Mail className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
+              <input
+                  id="login-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="field pl-10"
+                  required
+                  disabled={isLoading}
+              />
+            </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email Input */}
+          {/* Password Input */}
+          <div>
+            <label htmlFor="login-password" className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Password
+            </label>
             <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-cyan-400" />
+                <Lock className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                 <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className={inputClasses}
-                    required
-                    disabled={isLoading}
-                />
-            </div>
-            
-            {/* Password Input */}
-            <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-cyan-400" />
-                <input
+                    id="login-password"
                     type="password"
-                    placeholder="Password"
+                    autoComplete="current-password"
+                    placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className={inputClasses}
+                    className="field pl-10"
                     required
                     disabled={isLoading}
                 />
             </div>
+          </div>
 
-            {/* Error Message */}
-            {error && (
-              <p className="text-red-400 text-sm text-center font-medium">{error}</p>
-            )}
+          {/* Error Message */}
+          {error && (
+            <p role="alert" className="text-center text-sm font-medium text-red-600 dark:text-red-400">{error}</p>
+          )}
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full bg-cyan-500 hover:bg-cyan-600 text-white font-semibold py-3 rounded-lg transition disabled:opacity-50"
-              disabled={isLoading}
-            >
-              {isLoading ? 'Logging In...' : 'Login'}
-            </button>
-          </form>
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="btn-primary w-full"
+            disabled={isLoading}
+          >
+            {isLoading ? 'Logging In...' : 'Login'}
+          </button>
+        </form>
 
-          <p className="text-center text-sm text-slate-400 mt-4">
-            Don't have an account? <a href="#" className="text-cyan-400 hover:underline">Sign up</a>
-          </p>
-        </div>
+        <p className="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
+          Need access? <a href="#contact" onClick={onClose} className="font-semibold text-cyan-700 hover:underline dark:text-cyan-300">Contact us</a>
+        </p>
       </div>
-    </div>
+    </Modal>
   );
 };
 

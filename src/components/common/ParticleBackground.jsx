@@ -2,12 +2,12 @@ import React, { useMemo, useState, useEffect } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 
-const ParticleBackground = ({theme}) => {
+const ParticleBackground = ({ theme }) => {
 
     // Define dynamic colors based on the theme prop
-    const particleColor = theme === 'dark' ? '#06b6d4' : '#000000';
-    const lineColor = theme === 'dark' ? '#374151' : '#000000';
-    const opacity = theme === 'dark' ? 0.3 : 0.15;
+    const particleColor = theme === 'dark' ? '#22d3ee' : '#334155';
+    const lineColor = theme === 'dark' ? '#0e7490' : '#94a3b8';
+    const opacity = theme === 'dark' ? 0.35 : 0.22;
 
     const [init, setInit] = useState(false);
 
@@ -23,6 +23,7 @@ const ParticleBackground = ({theme}) => {
 
         background: { color: { value: "transparent" } },
         fpsLimit: 120,
+        detectRetina: true,
         interactivity: {
             events: {
                 onClick: { enable: true, mode: "push" },
@@ -47,21 +48,24 @@ const ParticleBackground = ({theme}) => {
                 speed: 1,
                 outModes: { default: "bounce" },
             },
-            number: { 
-                density: { enable: true, area: 800 }, 
-                value: theme === 'dark' ? 80 : 50 
+            number: {
+                density: { enable: true, area: 800 },
+                value: theme === 'dark' ? 90 : 55
             },
             opacity: { value: opacity },
-            size: { value: { min: 1, max: 5 } },
+            size: { value: { min: 1, max: 4 } },
         },
     }), [theme, particleColor, lineColor, opacity]);
 
-    if (!init) return <div className="min-h-screen text-slate-800 dark:text-white flex items-center justify-center">Loading Particles...</div>;
+    // Render nothing until the engine is ready: a placeholder here would push
+    // the whole page down for the first frames.
+    if (!init) return null;
 
     return (
         <Particles id="tsparticles"
+            aria-hidden="true"
             options={particlesOptions}
-            className="fixed inset-0 w-full h-full z-0"/>
+            className="fixed inset-0 z-0 h-full w-full"/>
     );
 };
 

@@ -1,1 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Sure Stack</title><script type="module" crossorigin src="/assets/index-dpd736RG.js"></script><link rel="stylesheet" crossorigin href="/assets/index-BjA1KuTN.css"><link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="color-scheme" content="dark light"/><link rel="canonical" href="https://surestack.tech/"/><title>Sure Stack Technology</title><script>// Apply the saved theme before first paint so the page never flashes the
+      // wrong palette. Dark is the default when nothing has been stored yet.
+      (function () {
+        try {
+          var raw = localStorage.getItem('theme-storage');
+          var saved = raw ? JSON.parse(raw) : null;
+          var theme = saved && saved.state ? saved.state.theme : null;
+          var isDark = theme ? theme === 'dark' : true;
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (error) {
+          document.documentElement.classList.add('dark');
+        }
+      })();</script><script type="module" crossorigin src="/assets/index-kSMHV79p.js"></script><link rel="stylesheet" crossorigin href="/assets/index-B6PCh20q.css"><link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>

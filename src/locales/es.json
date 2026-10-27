@@ -11,13 +11,16 @@
     "values": "Valores",
     "team": "Equipo",
     "blog": "Blog",
-    "launch_app": "Iniciar App"
+    "launch_app": "Iniciar App",
+    "state_of_play": "Estado actual",
+    "report": "Informe",
+    "users": "Registros"
   },
   "hero": {
     "head1": "El futuro de ",
     "head2": "Evaluación de riesgos de criptomonedas",
     "sub": "Primera y única plataforma que integra la volatilidad del mercado en tiempo real en la calificación de riesgo y la fijación de precios de seguros. Se actualiza cada 30 segundos, mientras que la competencia lo hace a diario.",
-    "learn-more": "Más información >",
+    "learn-more": "Más información",
     "get-started": "Comienza",
     "faster": "Actualizaciones de riesgos más rápidas que la competencia",
     "accuracy": "Tasa de precisión de las reclamaciones",
@@ -44,6 +47,11 @@
     "heading": "Últimas noticias",
     "sub": "Manténgase al día con nuestras últimas investigaciones y desarrollos"
   },
+  "team": {
+    "heading": "Equipo directivo",
+    "sub": "Transparencia total con credenciales verificadas y trayectorias probadas",
+    "view_profile": "Ver perfil completo"
+  },
   "earlybird": {
     "heading": "Programa de Adopción Temprana",
     "sub1": "Si le interesa unirse a nuestro programa de adopción temprana para recibir actualizaciones y beneficios, complete este formulario y nos pondremos en contacto con usted.",
@@ -62,8 +70,8 @@
     "sending": "Enviando..."
   },
   "contact": {
-    "heading": "Programa de Adopción Temprana",
-    "sub": "Si te interesa unirte a nuestro programa de adopción temprana para recibir actualizaciones y beneficios, completa este formulario y nos pondremos en contacto contigo.",
+    "heading": "Contacto",
+    "sub": "¿Tiene alguna pregunta sobre RISK Protocol o quiere colaborar con nosotros? Rellene este formulario y le responderemos.",
     "name": "Nombre",
     "name_placeholder": "Introduce tu nombre",
     "email": "Correo electrónico",
@@ -71,10 +79,25 @@
     "company_placeholder": "Introduce tu empresa",
     "message": "Mensaje",
     "message_placeholder": "Cuéntanos tus objetivos",
-    "button": "Suscríbeme",
+    "button": "Enviar mensaje",
     "success": "¡Lo lograste! Nos pondremos en contacto contigo pronto.",
     "failure": "Algo salió mal. Inténtalo de nuevo.",
     "sending": "Enviando..."
+  },
+  "report": {
+    "summary": "Este informe destaca las amenazas de seguridad emergentes en Web3, centrándose en la vulneración de monederos, las vulnerabilidades del código y la ingeniería social, y propone soluciones de inteligencia de riesgos continua.",
+    "heading": "Obtén el informe sectorial gratuito",
+    "sub": "Introduce tus datos a continuación y te enviaremos por correo electrónico nuestro último informe de análisis de riesgos cripto.",
+    "name_placeholder": "Introduce tu nombre",
+    "success": "¡Tu informe está en camino! Revisa tu bandeja de entrada.",
+    "failure": "Algo salió mal. Inténtalo de nuevo.",
+    "name": "Nombre",
+    "email": "Correo electrónico de trabajo",
+    "button": "Envíame el informe",
+    "sending": "Enviando...",
+    "bullet1": "Nuestros hallazgos clave",
+    "bullet2": "Desafíos y brechas de seguridad",
+    "bullet3": "¿Existe un marco que ofrezca una solución?"
   },
   "pricing": {
     "heading": "Planes de Protección Surestack",

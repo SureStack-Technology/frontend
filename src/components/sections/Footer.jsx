@@ -7,14 +7,19 @@ import useLanguageStore from '../../stores/useLanguageStore';
 // Modularized Footer Link Column
 const FooterLinkColumn = ({ title, links, address }) => (
   <div>
-      <h3 className="text-slate-900 dark:text-white font-semibold mb-4">{title}</h3>
+      <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">{title}</h3>
       {address && (
-        <div>{address}</div>
+        <div className="mb-3 font-subheading text-sm text-slate-600 dark:text-slate-400">{address}</div>
       )}
       <ul className="space-y-2">
           {links.map((link, index) => (
               <li key={index}>
-                  <a href={link.href} className="font-subheading hover:text-cyan-400 text-sm">{link.label}</a>
+                  <a
+                    href={link.href}
+                    className="font-subheading text-sm text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-400"
+                  >
+                    {link.label}
+                  </a>
               </li>
           ))}
       </ul>
@@ -23,7 +28,7 @@ const FooterLinkColumn = ({ title, links, address }) => (
 
 const Footer = () => {
 
-    const { t, language } = useLanguageStore();
+    const { t } = useLanguageStore();
 
     const socialLinks = [
         { 
@@ -107,39 +112,40 @@ const Footer = () => {
 
   return (
     <>
-    <footer className="bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-                
+    <footer className="border-t border-slate-200 bg-white/80 py-12 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/80">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
                 <div>
-                    <div className="flex items-center mb-4">
-                        <Shield className="h-8 w-8 text-cyan-400" />
-                        <span className="ml-2 text-xl font-heading">{t('footer.heading')}</span>
+                    <div className="mb-4 flex items-center">
+                        <Shield className="h-8 w-8 text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
+                        <span className="ml-2 text-xl font-heading text-slate-900 dark:text-white">{t('footer.heading')}</span>
                     </div>
-                    <p className="font-subheading text-sm">
+                    <p className="font-subheading text-sm text-slate-600 dark:text-slate-400">
                         {t('footer.sub')}
                     </p>
                 </div>
 
-                <FooterLinkColumn title={t('footer.product')} links={productLinks}/>
+                <FooterLinkColumn title={t('footer.product')} links={productLinks} />
 
-                <div>
-                    <h3 className="text-slate-900 dark:text-white font-semibold mb-4">{t('footer.company')}</h3>
-                    <div className="font-subheading text-sm">{t('footer.address')}</div>
-                </div>
+                <FooterLinkColumn
+                    title={t('footer.company')}
+                    links={companyLinks}
+                    address={t('footer.address')}
+                />
 
                 {/* Connection Column */}
                 <div>
-                    <h3 className="text-slate-900 dark:text-white font-semibold mb-4">{t('footer.connect')}</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
+                    <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">{t('footer.connect')}</h3>
+                    <div className="grid w-fit grid-cols-4 gap-3 sm:grid-cols-3">
                         {socialLinks.map((social, index) => (
                             <a key={index}
                                 href={social.href}
                                 title={social.label}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
-                                aria-label={social.label}>
+                                className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-cyan-700 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-cyan-400"
+                                aria-label={`${social.label} — opens in a new tab`}>
                                 {social.icon}
                             </a>
                         ))}
@@ -147,15 +153,15 @@ const Footer = () => {
                 </div>
             </div>
 
-            <div className="border-t border-slate-200 dark:border-slate-800 pt-8 text-center">
-                <p className="font-heading text-sm">{t('footer.copyright')}</p>
-                <div className="flex space-x-6">
-                    <button onClick={() => setShowTerms(true)} 
-                            className="font-subheading hover:text-cyan-400 text-sm">
+            <div className="flex flex-col items-center gap-4 border-t border-slate-200 pt-8 text-center dark:border-slate-800">
+                <p className="font-heading text-sm text-slate-600 dark:text-slate-400">{t('footer.copyright')}</p>
+                <div className="flex items-center gap-6">
+                    <button type="button" onClick={() => setShowTerms(true)}
+                            className="font-subheading text-sm text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-400">
                         {t('footer.terms')}
                     </button>
-                    <button onClick={() => setShowPrivacy(true)}
-                            className="font-subheading hover:text-cyan-400 text-sm">
+                    <button type="button" onClick={() => setShowPrivacy(true)}
+                            className="font-subheading text-sm text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-400">
                         {t('footer.privacy')}
                     </button>
                 </div>
@@ -164,10 +170,10 @@ const Footer = () => {
     </footer>
 
     {/* Terms of Use Modal */}
-    <TermsOfUseModal isOpen={showTerms} onClose={() => setShowTerms(null)} />
+    <TermsOfUseModal isOpen={showTerms} onClose={() => setShowTerms(false)} />
 
     {/* Privacy Policy Modal */}
-    <PrivacyPolicyModal isOpen={showPrivacy} onClose={() => setShowPrivacy(null)} />
+    <PrivacyPolicyModal isOpen={showPrivacy} onClose={() => setShowPrivacy(false)} />
 
     </>
   )

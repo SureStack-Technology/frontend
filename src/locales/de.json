@@ -15,13 +15,16 @@
     "contact": "Kontakt",
     "dashboard": "Dashboard",
     "documents": "Dokumente",
-    "concept": "Konzept"
+    "concept": "Konzept",
+    "state_of_play": "Stand der Dinge",
+    "report": "Bericht",
+    "users": "Registrierungen"
   },
   "hero": {
     "head1": "Die Zukunft der ",
     "head2": "Krypto-Risikobewertung",
     "sub": "Die erste und einzige Plattform, die Echtzeit-Marktvolatilität in das Risikoscoring und die Versicherungsprämien integriert. Updates alle 30 Sekunden, während Wettbewerber nur täglich aktualisieren.",
-    "learn-more": "Mehr erfahren >",
+    "learn-more": "Mehr erfahren",
     "get-started": "Jetzt starten",
     "faster": "Schnellere Risiko-Updates als die Konkurrenz",
     "accuracy": "Genauigkeitsrate der Ansprüche",
@@ -48,6 +51,11 @@
     "heading": "Aktuelle Einblicke",
     "sub": "Bleiben Sie auf dem Laufenden mit unseren neuesten Forschungen und Entwicklungen"
   },
+  "team": {
+    "heading": "Führungsteam",
+    "sub": "Volle Transparenz mit verifizierten Qualifikationen und nachgewiesener Erfolgsbilanz",
+    "view_profile": "Vollständiges Profil ansehen"
+  },
   "earlybird": {
     "heading": "Kontaktieren Sie uns",
     "sub1": "Haben Sie Interesse an einer Partnerschaft oder möchten Sie mehr über das RISK Protocol erfahren? Wir freuen uns, von Ihnen zu hören.",
@@ -66,8 +74,8 @@
     "sending": "Wird gesendet ..."
   },
   "contact": {
-    "heading": "Early Adoption Programm",
-    "sub": "Wenn Sie an unserem Early Adoption Programm teilnehmen möchten, um Updates und Vorteile zu erhalten, füllen Sie bitte dieses Formular aus. Wir werden uns dann bei Ihnen melden.",
+    "heading": "Kontakt",
+    "sub": "Haben Sie eine Frage zum RISK Protocol oder möchten Sie mit uns zusammenarbeiten? Füllen Sie das Formular aus und wir melden uns bei Ihnen.",
     "name": "Name",
     "name_placeholder": "Geben Sie Ihren Namen ein",
     "email": "E-Mail",
@@ -75,10 +83,25 @@
     "company_placeholder": "Geben Sie Ihr Unternehmen ein",
     "message": "Nachricht",
     "message_placeholder": "Erzählen Sie uns von Ihren Zielen",
-    "button": "Anmelden",
+    "button": "Nachricht senden",
     "success": "Erfolg! Wir werden uns in Kürze melden.",
     "failure": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "sending": "Wird gesendet ..."
+  },
+  "report": {
+    "summary": "Dieser Bericht beleuchtet aufkommende Web3-Sicherheitsbedrohungen mit Schwerpunkt auf Wallet-Kompromittierung, Code-Schwachstellen und Social Engineering und schlägt Lösungen für kontinuierliche Risikoaufklärung vor.",
+    "heading": "Sichern Sie sich den kostenlosen Branchenbericht",
+    "sub": "Geben Sie unten Ihre Daten ein und wir senden Ihnen unseren neuesten Krypto-Risikoanalysebericht per E-Mail zu.",
+    "name_placeholder": "Geben Sie Ihren Namen ein",
+    "success": "Ihr Bericht ist unterwegs! Prüfen Sie Ihren Posteingang.",
+    "failure": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "name": "Name",
+    "email": "Geschäftliche E-Mail",
+    "button": "Bericht zusenden",
+    "sending": "Wird gesendet...",
+    "bullet1": "Unsere wichtigsten Erkenntnisse",
+    "bullet2": "Sicherheitsherausforderungen und Lücken",
+    "bullet3": "Gibt es einen Rahmen, der eine Lösung bietet?"
   },
   "pricing": {
     "heading": "Surestack Schutzpläne",

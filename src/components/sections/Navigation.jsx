@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from "react";
-import { Menu, X, Shield, LogIn, LogOut, AppWindow } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { Menu, X, Shield, LogIn, LogOut } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import LoginModal from '../auth/LoginModal';
 import useAuthStore from "../../stores/useAuthStore";
@@ -9,150 +9,300 @@ import ThemeSwitcher from "../common/ThemeSwitcher";
 
 const Navigation = () => {
 
-    const pathname = useLocation();
+    const location = useLocation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false); // State for the Login Modal
-    const { t, language } = useLanguageStore();
+    const { t } = useLanguageStore();
 
-    // Get state and action from Zustand
+    // t() returns the key itself when a locale is missing; fall back to English.
+    const tt = (key, fallback) => {
+        const value = t(key);
+        return value === key ? fallback : value;
+    };
+
     const { isLoggedIn, user, logout } = useAuthStore();
-    
-    // Define navigation items. Use 'to' for internal Link routes, 'href' for external or section anchors.
+
+    // Close the drawer on navigation (anchor jumps and route changes).
+    useEffect(() => {
+        setIsMenuOpen(false);
+    }, [location.pathname, location.hash]);
+
+    // Escape closes the drawer; lock scroll while it is open.
+    useEffect(() => {
+        if (!isMenuOpen) return;
+
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') setIsMenuOpen(false);
+        };
+
+        document.addEventListener('keydown', onKeyDown);
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        return () => {
+            document.removeEventListener('keydown', onKeyDown);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [isMenuOpen]);
+
+    // Nav items. `type` drives rendering: anchor → section jump, route → router link,
+    // external → new tab, action → login/logout control.
     const navItems = [
-        { type: 'anchor', href: "#features", label: t('nav.features'), protected: false  },
-        // { type: 'anchor', href: "#pricing", label: t('nav.pricing'), protected: false  },
+        { type: 'anchor', href: "#features", label: t('nav.features'), protected: false },
+        {
+            type: 'anchor',
+            href: "#industry-report",
+            label: (
+                <span className="flex flex-col text-center leading-tight whitespace-nowrap">
+                    <span className="block">{tt('nav.state_of_play', 'State of Play')}</span>
+                    <span className="block">{tt('nav.report', 'Report')}</span>
+                </span>
+            ),
+            protected: false,
+        },
         { type: 'anchor', href: "#team", label: t('nav.team'), protected: false },
         { type: 'anchor', href: "#our_values", label: t('nav.values'), protected: false },
         { type: 'anchor', href: "#blog", label: t('nav.blog'), protected: false },
-        { type: 'anchor', href: "#earlybird", label: t('nav.early_bird'), protected: false },
         { type: 'anchor', href: "#contact", label: t('nav.contact'), protected: false },
         { type: 'route', to: "/dashboard", label: t('nav.dashboard'), protected: true },
         { type: 'route', to: "/documents", label: t('nav.documents'), protected: true },
-        { type: 'route', to: "https://poc.surestack.tech", label: t('nav.concept'), protected: true },
+        { type: 'route', to: "/admin/users", label: t('nav.users'), protected: true, role: 'system' },
+        { type: 'external', to: "https://poc.surestack.tech", label: t('nav.concept'), protected: true },
+        // Kept after the signed-out section links so it sits directly beside Contact;
+        // `always` keeps it visible for signed-in users too (as the old CTA was).
+        {
+            type: 'external',
+            to: "https://demo.surestack.tech",
+            cta: true,
+            always: true,
+            label: 'Prime Intelligence',
+        },
+        { type: 'action', action: 'login' },
+        { type: 'action', action: 'logout' },
     ];
 
     const handleLogout = () => {
         logout();
     };
 
+    const isActive = (item) => {
+        if (item.type === 'anchor') return location.hash === item.href;
+        if (item.type === 'route') return location.pathname === item.to;
+        return false;
+    };
+
+    // Login/logout control. Desktop matches the ThemeSwitcher button; the mobile
+    // drawer keeps the full-width labelled button.
+    const AuthAction = ({ variant = 'icon' }) => {
+        const isIcon = variant === 'icon';
+        const iconButtonClasses =
+            'rounded-lg border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
+
+        if (!isLoggedIn) {
+            return (
+                <button
+                    type="button"
+                    onClick={() => {
+                        setIsModalOpen(true);
+                        setIsMenuOpen(false);
+                    }}
+                    aria-label="Login"
+                    title="Login"
+                    className={isIcon ? iconButtonClasses : 'btn-primary w-full'}
+                >
+                    <LogIn className={isIcon ? 'h-5 w-5' : 'h-4 w-4'} aria-hidden="true" />
+                    {!isIcon && 'Login'}
+                </button>
+            );
+        }
+
+        return (
+            <button
+                type="button"
+                onClick={() => {
+                    handleLogout();
+                    setIsMenuOpen(false);
+                }}
+                aria-label="Logout"
+                title="Logout"
+                className={
+                    isIcon
+                        ? iconButtonClasses
+                        : 'flex w-full items-center gap-2 rounded-lg px-3 py-3 text-left font-subheading font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400'
+                }
+            >
+                <LogOut className={isIcon ? 'h-5 w-5' : 'h-4 w-4'} aria-hidden="true" />
+                {!isIcon && 'Logout'}
+            </button>
+        );
+    };
 
     const NavLinkItem = ({ item, isMobile = false }) => {
 
-        const commonClasses = isMobile
-            ? "block px-3 py-2 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400"
-            : "sidebar-link rounded-md transition-all duration-200 font-subheading";
+        // Action items are rendered separately (AuthAction), never inline.
+        if (item.type === 'action') return null;
 
-        const clickHandler = () => {
-            setIsMenuOpen(false);
-            // If it's a login button, open the modal
-            if (item.type === 'login') {
-                setIsModalOpen(true);
-            }
-        };
-
-        if (isLoggedIn){
-            if (!item.protected) {
-                return null; // Don't show non protected routes if logged in
-            }
-        } else {
-            if (item.protected) {
-                return null; // Don't show protected routes if logged out
-            }
+        // Role-gated items (e.g. Registrations for system users only)
+        if (item.role && user?.role !== item.role) {
+            return null;
         }
-        
-        // For internal router links (e.g., Dashboard)
+
+        // Public sections are hidden once signed in (the original product
+        // behaviour); protected destinations only appear with a session.
+        // `always` items (e.g. the demo link) stay visible in both states.
+        if (!item.always) {
+            if (isLoggedIn && !item.protected) return null;
+            if (!isLoggedIn && item.protected) return null;
+        }
+
+        // The demo link keeps its original CTA treatment in both layouts.
+        if (item.cta) {
+            return (
+                <a
+                    href={item.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={
+                        isMobile
+                            ? 'btn-primary mt-2 w-full text-center text-sm'
+                            : 'btn-primary ml-2 shrink-0 px-4 py-2 text-center text-sm leading-tight'
+                    }
+                >
+                    {isMobile ? (
+                        'Prime Intelligence'
+                    ) : (
+                        <>
+                            Prime
+                            <br />
+                            Intelligence
+                        </>
+                    )}
+                </a>
+            );
+        }
+
+        const base = isMobile
+            ? 'flex items-center gap-2 rounded-lg px-3 py-3 text-base'
+            : 'flex items-center rounded-md px-2.5 py-2 text-sm';
+
+        const state = isActive(item)
+            ? 'active bg-cyan-500/10 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300'
+            : 'text-slate-700 hover:bg-slate-100 hover:text-cyan-700 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-cyan-300';
+
+        const classes = `navigation-link font-subheading font-semibold transition-colors ${base} ${state}`;
+        const ariaCurrent = isActive(item) ? 'true' : undefined;
+
         if (item.type === 'route') {
             return (
-                <Link to={item.to} onClick={clickHandler} 
-                                className={`navigation-link flex items-center gap-3 px-3 py-2 rounded-md transition-all duration-200 font-subheading font-semibold ${pathname === item.to ? 'active bg-safe/20 text-cyan-700 dark:text-safe border border-safe/50 shadow-neon-safe' : 'text-slate-700 dark:text-slate-300 hover:bg-safe/10 hover:text-cyan-600 dark:hover:text-safe border border-transparent'}`}>
+                <Link to={item.to} onClick={() => setIsMenuOpen(false)} className={classes} aria-current={ariaCurrent}>
                     {item.label}
                 </Link>
             );
         }
-        
-        // For section anchor links (e.g., #features)
-        if (item.type === 'anchor') {
 
+        if (item.type === 'external') {
             return (
-                <a href={item.href} 
-                    onClick={clickHandler} 
-                    className={`navigation-link flex items-center gap-3 px-3 py-2 rounded-md transition-all duration-200 font-subheading font-semibold ${pathname.hash === item.href ? 'active bg-safe/20 text-cyan-700 dark:text-safe border border-safe/50 shadow-neon-safe' : 'text-slate-700 dark:text-slate-300 hover:bg-safe/10 hover:text-cyan-600 dark:hover:text-safe border border-transparent'}`}>
+                <a
+                    href={item.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={classes}
+                >
                     {item.label}
                 </a>
             );
         }
-        
+
+        if (item.type === 'anchor') {
+            return (
+                <a href={item.href} onClick={() => setIsMenuOpen(false)} className={classes} aria-current={ariaCurrent}>
+                    {item.label}
+                </a>
+            );
+        }
+
         return null;
     };
 
     return (
         <>
-        <nav className="fixed w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm z-50 border-b border-slate-200 dark:border-slate-800">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan-700 focus:px-4 focus:py-2 focus:font-semibold focus:text-white"
+        >
+            Skip to content
+        </a>
 
-                <div className="flex justify-between items-center h-16">
-                    <div className="flex items-center">
-                        <Shield className="h-8 w-8 text-neon-cyan" />
-                        {/* Logo always links to the home route "/" */}
-                        <Link to="/" className="ml-2 text-lg font-heading text-blue-800 dark:text-white">SURESTACK RISK PROTOCOL</Link>
-                    </div>
-                    
-                    {/* Desktop Navigation Links and Auth Buttons */}
-                    <div className="hidden md:flex space-x-8 items-center">
+        <nav
+            aria-label="Primary"
+            className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85"
+        >
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="flex h-20 items-center justify-between gap-4">
 
-                        {/* Standard Links */}
-                        {navItems.map((item, index) => <NavLinkItem key={index} item={item} />)}
+                    <Link to="/" className="flex shrink-0 items-center gap-3">
+                        <Shield className="h-9 w-9 text-cyan-700 dark:text-cyan-300" aria-hidden="true" />
+                        <span className="flex flex-col leading-none">
+                            <span className="font-heading text-base font-bold tracking-[0.18em] text-slate-900 dark:text-white">
+                                SURESTACK
+                            </span>
+                            <span className="mt-1 font-subheading text-[0.65rem] font-semibold tracking-[0.3em] text-cyan-700 dark:text-cyan-300">
+                                RISK PROTOCOL
+                            </span>
+                        </span>
+                    </Link>
+
+                    {/* Desktop Navigation Links and Controls */}
+                    <div className="hidden items-center gap-1 xl:flex">
+                        {navItems.filter((item) => item.type !== 'action').map((item, index) => (
+                            <NavLinkItem key={index} item={item} />
+                        ))}
+
+                        <div className="mx-1 h-6 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
 
                         <LanguageSwitcher />
-
-                        {/* Conditional Login/Logout Button */}
-                        {/* {isLoggedIn ? (
-                            <button onClick={handleLogout} 
-                                    className="flex items-center text-red-400 hover:text-red-300 font-semibold font-subheading transition">
-                                <LogOut className="w-5 h-5 mr-1" /> Logout
-                            </button>
-                        ) : (
-                            <button onClick={() => setIsModalOpen(true)} 
-                                    className="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg font-subheading font-semibold transition flex items-center">
-                                <LogIn className="w-5 h-5 mr-2" /> Login
-                            </button>
-                        )} */}
-
-                        <a href="https://demo.surestack.tech"
-                            className={"bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg font-subheading font-semibold transition flex items-center"}>
-                            {/* <AppWindow className="w-5 h-5 mr-2" /> Demo */}
-                            Prime<br/>Intellegence
-                        </a>
-
                         <ThemeSwitcher />
+
+                        <AuthAction />
                     </div>
 
-                    {/* Mobile Menu Button */}
-                    <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="md:hidden text-slate-800 dark:text-white">
-                        {isMenuOpen ? <X /> : <Menu />}
+                    {/* Mobile menu button */}
+                    <button
+                        type="button"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="mobile-menu"
+                        className="rounded-lg p-2 text-slate-800 transition-colors hover:bg-slate-100 dark:text-white dark:hover:bg-white/10 xl:hidden"
+                    >
+                        {isMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
-            {/* Mobile Menu Content */}
+            {/* Mobile menu */}
             {isMenuOpen && (
-            <div className="md:hidden bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
-                <div className="px-2 pt-2 pb-3 space-y-1">
+                <div
+                    id="mobile-menu"
+                    className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 xl:hidden"
+                >
+                    <div className="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+                        {navItems.filter((item) => item.type !== 'action').map((item, index) => (
+                            <NavLinkItem key={index} item={item} isMobile={true} />
+                        ))}
 
-                {navItems.map((item, index) => <NavLinkItem key={index} item={item} isMobile={true} />)}
+                        <div className="pt-2">
+                            <AuthAction variant="full" />
+                        </div>
 
-                {/* Mobile Login/Logout Button */}
-                {isLoggedIn ? (
-                    <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="block w-full text-left px-3 py-2 text-red-400 hover:text-red-300">
-                    <LogOut className="inline w-5 h-5 mr-2" /> Logout
-                    </button>
-                ) : (
-                    <button onClick={() => { setIsModalOpen(true); setIsMenuOpen(false); }} className="block w-full text-left px-3 py-2 text-cyan-400 hover:text-cyan-300">
-                    <LogIn className="inline w-5 h-5 mr-2" /> Login
-                    </button>
-                )}
+                        <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-700">
+                            <LanguageSwitcher />
+                            <ThemeSwitcher />
+                        </div>
+                    </div>
                 </div>
-            </div>
             )}
         </nav>
 
