@@ -42,3 +42,6 @@ next-env.d.ts
 
 # archives
 src.rar
+
+# graphify knowledge graph output
+/graphify-out/

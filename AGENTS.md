@@ -3,6 +3,21 @@
 ## Project
 Promotional marketing site + protected dashboard for SureStack (crypto risk analysis). React 19, Vite 8, Tailwind CSS v4, React Router v7, Zustand, Sanity CMS, Xano backend.
 
+# Critical Rules - Must follow
+## Responses
+- Keep responses concise and to the point - unless user asks otherwise
+
+## Planning Mode
+- Always ask clarifying questions
+- Never assume design, tech stack, or features
+- Use deep-dive sub-agents to assist with research
+- Use deep-dive sub-agents to review the different aspects of yourr plan before presenting to the user
+
+## Change / Edit mode
+- Never implement features yourself when possible - use sub-agents!
+- Identify changes from the plan that can be implemented in parallel, and use sub-agents to implement the features efficiently
+
+
 ## Commands
 - `npm run dev` — Vite dev server.
 - `npm run build` — production build (Vite).
@@ -14,17 +29,19 @@ Promotional marketing site + protected dashboard for SureStack (crypto risk anal
 - `src/` — frontend (JavaScript/JSX; no TypeScript).
 - `src/components/sections/` — page sections (`Contact.jsx`, `Hero.jsx`, etc.).
 - `src/stores/` — Zustand stores (`useAuthStore`, `useLanguageStore`, `useThemeStore`).
+- `src/pages/` — protected pages.
 - `src/services/` — Xano/Sanity API clients.
 - `src/locales/` — JSON translation files.
 - `studio/` — Sanity Studio (schema types, config); not an npm workspace.
 
 ## Backend & integrations
-- **Two different Xano base URLs are hardcoded in source:**
+- **Three different Xano base URLs are hardcoded in source:**
   - Auth: `https://x8ki-letl-twmt.n7.xano.io/api:N0B3sNMv` (`src/services/xanoAuthService.js`).
   - Documents/contact: `https://x8ki-letl-twmt.n7.xano.io/api:5m-n75rP` (`src/services/documentService.js`, `Contact.jsx`).
+  - Users: `https://x8ki-letl-twmt.n7.xano.io/api:kDEal_W-` (`src/services/userService.js`; `GET /user?page=&per_page=&search=`, `PATCH /user/{id}` — requires `name` + `email`; `DELETE /user/{id}`). User record: `id, created_at, name, email, role, status, last_access_date, categories, company, message`; `status` is `active` | `suspended`.
+  - Admin password reset: `https://x8ki-letl-twmt.n7.xano.io/api:5m-n75rP/admin/reset-user-password` — `POST { users_id, new_password }` with the admin bearer token.
   - Do not assume a single base URL, and do not invent env vars that don't exist.
-- **Sanity** config is hardcoded in `src/sanity.js` (project `c2fvhdju`, dataset `production`).
-- **Auth is partially migrated:** `useAuthStore` holds a Xano token, but `ProtectedRoute.jsx` uses a mock `localStorage` check (`role === 'sysadmin'`). Clerk packages and `VITE_CLERK_PUBLISHABLE_KEY` exist but are not wired into routing.
+- **Sanity** config is hardcoded in `src/sanity.js` (project `c2fvhdju`, dataset `production`).g.
 - **Localization:** `useLanguageStore` fetches localized Sanity records and merges `src/locales/*.json`. Use `t('key')` from the store; do not import JSON directly in components.
 
 ## Gotchas
