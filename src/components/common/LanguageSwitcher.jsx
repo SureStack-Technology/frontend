@@ -54,7 +54,7 @@ const LanguageSwitcher = () => {
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 aria-label={`Change language, current language ${language.toUpperCase()}`}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="nav-3d__control flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
                 <Globe size={16} className="text-cyan-700 dark:text-cyan-400" aria-hidden="true" />
                 <span className="text-sm font-semibold uppercase">{language}</span>

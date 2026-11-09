@@ -38,6 +38,48 @@
     "heading": "Neden RISK Protokolü?",
     "sub": "Gerçek zamanlı volatilite analizini merkeziyetsiz risk değerlendirmesiyle birleştiren tek platform?"
   },
+  "riskService": {
+    "eyebrow": "Hizmet Olarak Risk",
+    "heading": "Risk Ekibiniz, Talep Üzerine",
+    "sub": "Kendi ekibinizi kurmanın maliyeti olmadan kurumsal düzeyde risk uzmanlığı. Dijital varlık risklerini değerlendiriyor, izliyor ve yönetiyoruz; siz güvenle ilerleyin.",
+    "items": [
+      {
+        "title": "Risk Değerlendirmesi",
+        "description": "Gerçek zamanlı piyasa volatilitesi ve zincir üstü istihbaratla cüzdanların, borsaların ve DeFi protokollerinin sürekli puanlanması."
+      },
+      {
+        "title": "7/24 İzleme",
+        "description": "Maruziyetinizin 7/24 gözetimi; istismarlar, karşı taraf sıkıntıları ve anormal piyasa hareketleri için uyarılar."
+      },
+      {
+        "title": "Olay Müdahalesi",
+        "description": "Bir tehdit olaya dönüştüğünde hızlı kontrol, zincir üstü adli inceleme ve kurtarma rehberliği."
+      },
+      {
+        "title": "Raporlama ve Uyum",
+        "description": "Yönetim kurulları, denetçiler ve düzenleyiciler için denetime hazır risk raporları ve kanıt izleri."
+      }
+    ],
+    "why": {
+      "heading": "Web3 Neden RaaS'a İhtiyaç Duyar",
+      "items": [
+        {
+          "title": "Yüksek Hızlı İstismarlar",
+          "description": "Zincir üstü saldırılar milisaniyeler içinde gerçekleşir; fonlar çekilmeden önce tehditleri durdurmak için otomatik koruma önlemleri gerekir."
+        },
+        {
+          "title": "Hukuki Güvenden Kod Güvenine Geçiş",
+          "description": "Kurumsal katılım, iş akışlarına doğrudan yerleştirilmiş gerçek zamanlı uyum kanıtları ve doğrulanabilir kimlik bilgileri gerektirir."
+        },
+        {
+          "title": "Geri Döndürülemezlik",
+          "description": "Web2 veritabanlarından farklı olarak, blokzincir işlemleri bir anahtar ele geçirildikten veya akıllı sözleşme boşaltıldıktan sonra kolayca geri alınamaz."
+        }
+      ]
+    },
+    "cta": "Bir Risk Uzmanıyla Görüşün",
+    "note": "SureStack sigorta veya sonuç garantisi değil, risk istihbaratı ve destek hizmetleri sunar."
+  },
   "advantages": {
     "heading": "Rekabet Avantajı",
     "sub1": "Geleneksel Rakipler",

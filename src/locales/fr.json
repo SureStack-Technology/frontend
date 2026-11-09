@@ -38,6 +38,48 @@
     "heading": "Warum RISK Protocol?",
     "sub": "Die einzige Plattform, die Echtzeit-Volatilitätsanalysen mit dezentraler Risikobewertung kombiniert."
   },
+  "riskService": {
+    "eyebrow": "Le risque en tant que service",
+    "heading": "Votre équipe risques, à la demande",
+    "sub": "Une expertise du risque de niveau institutionnel sans le coût d'une équipe interne. Nous évaluons, surveillons et traitons le risque des actifs numériques pour que vous puissiez agir en confiance.",
+    "items": [
+      {
+        "title": "Évaluation des risques",
+        "description": "Notation continue des portefeuilles, des exchanges et des protocoles DeFi grâce à la volatilité de marché en temps réel et au renseignement on-chain."
+      },
+      {
+        "title": "Surveillance 24h/24 et 7j/7",
+        "description": "Surveillance continue de votre exposition, avec des alertes sur les exploits, les défaillances de contrepartie et les mouvements de marché anormaux."
+      },
+      {
+        "title": "Réponse aux incidents",
+        "description": "Confinement rapide, analyse forensique on-chain et conseils de reprise lorsqu'une menace devient un incident."
+      },
+      {
+        "title": "Reporting et conformité",
+        "description": "Rapports de risque et pistes de preuves prêts pour l'audit, destinés aux conseils, auditeurs et régulateurs."
+      }
+    ],
+    "why": {
+      "heading": "Pourquoi le Web3 a besoin du RaaS",
+      "items": [
+        {
+          "title": "Exploits à grande vitesse",
+          "description": "Les attaques on-chain se produisent en quelques millisecondes ; des garde-fous automatisés sont nécessaires pour intercepter les menaces avant que les fonds ne soient vidés."
+        },
+        {
+          "title": "Du trust juridique au trust du code",
+          "description": "L'entrée des institutions exige des preuves de conformité en temps réel et des justificatifs vérifiables intégrés directement aux flux de travail."
+        },
+        {
+          "title": "Irréversibilité",
+          "description": "Contrairement aux bases de données Web2, les transactions blockchain ne peuvent pas être facilement annulées après la compromission d'une clé ou le drainage d'un smart contract."
+        }
+      ]
+    },
+    "cta": "Parler à un spécialiste des risques",
+    "note": "SureStack fournit des services de renseignement et de support sur les risques, et non une assurance ni une garantie de résultats."
+  },
   "advantages": {
     "heading": "Wettbewerbsvorteil",
     "sub1": "Traditionelle Wettbewerber",

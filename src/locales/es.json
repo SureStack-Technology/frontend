@@ -34,6 +34,48 @@
     "heading": "¿Por qué el Protocolo RISK?",
     "sub": "¿La única plataforma que combina el análisis de volatilidad en tiempo real con la evaluación de riesgos descentralizada?"
   },
+  "riskService": {
+    "eyebrow": "Riesgo como servicio",
+    "heading": "Tu equipo de riesgo, bajo demanda",
+    "sub": "Experiencia en riesgos de nivel institucional sin el coste de crear un equipo interno. Evaluamos, monitorizamos y respondemos al riesgo de activos digitales para que puedas actuar con confianza.",
+    "items": [
+      {
+        "title": "Evaluación de riesgos",
+        "description": "Puntuación continua de carteras, exchanges y protocolos DeFi mediante volatilidad de mercado en tiempo real e inteligencia on-chain."
+      },
+      {
+        "title": "Monitorización 24/7",
+        "description": "Vigilancia 24/7 de tu exposición, con alertas sobre exploits, dificultades de contrapartes y movimientos anómalos del mercado."
+      },
+      {
+        "title": "Respuesta a incidentes",
+        "description": "Contención rápida, análisis forense on-chain y orientación para la recuperación cuando una amenaza se convierte en incidente."
+      },
+      {
+        "title": "Informes y cumplimiento",
+        "description": "Informes de riesgo y rastros de evidencia listos para auditoría, para consejos, auditores y reguladores."
+      }
+    ],
+    "why": {
+      "heading": "Por qué Web3 necesita RaaS",
+      "items": [
+        {
+          "title": "Exploits de alta velocidad",
+          "description": "Los ataques on-chain ocurren en milisegundos; se requieren barreras automatizadas para interceptar amenazas antes de que se drenen los fondos."
+        },
+        {
+          "title": "Del trust legal al trust en el código",
+          "description": "La entrada institucional exige pruebas de cumplimiento en tiempo real y credenciales verificables integradas directamente en los flujos de trabajo."
+        },
+        {
+          "title": "Irreversibilidad",
+          "description": "A diferencia de las bases de datos Web2, las transacciones blockchain no pueden revertirse fácilmente tras el compromiso de una clave o el drenaje de un contrato inteligente."
+        }
+      ]
+    },
+    "cta": "Habla con un especialista en riesgos",
+    "note": "SureStack ofrece servicios de inteligencia y soporte de riesgos, no seguros ni garantías de resultados."
+  },
   "advantages": {
     "heading": "Ventaja competitiva",
     "sub1": "Competidores tradicionales",

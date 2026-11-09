@@ -96,7 +96,7 @@ const Navigation = () => {
     const AuthAction = ({ variant = 'icon' }) => {
         const isIcon = variant === 'icon';
         const iconButtonClasses =
-            'rounded-lg border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
+            'nav-3d__control rounded-lg border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 
         if (!isLoggedIn) {
             return (
@@ -108,7 +108,7 @@ const Navigation = () => {
                     }}
                     aria-label="Login"
                     title="Login"
-                    className={isIcon ? iconButtonClasses : 'btn-primary w-full'}
+                    className={isIcon ? iconButtonClasses : 'nav-3d__control btn-primary w-full'}
                 >
                     <LogIn className={isIcon ? 'h-5 w-5' : 'h-4 w-4'} aria-hidden="true" />
                     {!isIcon && 'Login'}
@@ -128,7 +128,7 @@ const Navigation = () => {
                 className={
                     isIcon
                         ? iconButtonClasses
-                        : 'flex w-full items-center gap-2 rounded-lg px-3 py-3 text-left font-subheading font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400'
+                        : 'nav-3d__control flex w-full items-center gap-2 rounded-lg px-3 py-3 text-left font-subheading font-semibold text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400'
                 }
             >
                 <LogOut className={isIcon ? 'h-5 w-5' : 'h-4 w-4'} aria-hidden="true" />
@@ -165,8 +165,8 @@ const Navigation = () => {
                     onClick={() => setIsMenuOpen(false)}
                     className={
                         isMobile
-                            ? 'btn-primary mt-2 w-full text-center text-sm'
-                            : 'btn-primary ml-2 shrink-0 px-4 py-2 text-center text-sm leading-tight'
+                            ? 'nav-3d__cta btn-primary mt-2 w-full text-center text-sm'
+                            : 'nav-3d__cta btn-primary ml-2 shrink-0 px-4 py-2 text-center text-sm leading-tight'
                     }
                 >
                     {isMobile ? (
@@ -190,7 +190,7 @@ const Navigation = () => {
             ? 'active bg-cyan-500/10 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300'
             : 'text-slate-700 hover:bg-slate-100 hover:text-cyan-700 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-cyan-300';
 
-        const classes = `navigation-link font-subheading font-semibold transition-colors ${base} ${state}`;
+        const classes = `navigation-link nav-3d__item font-subheading font-semibold transition-colors ${base} ${state}`;
         const ariaCurrent = isActive(item) ? 'true' : undefined;
 
         if (item.type === 'route') {
@@ -237,12 +237,12 @@ const Navigation = () => {
 
         <nav
             aria-label="Primary"
-            className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85"
+            className="nav-3d fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85"
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-20 items-center justify-between gap-4">
 
-                    <Link to="/" className="flex shrink-0 items-center gap-3">
+                    <Link to="/" className="nav-3d__brand flex shrink-0 items-center gap-3">
                         <Shield className="h-9 w-9 text-cyan-700 dark:text-cyan-300" aria-hidden="true" />
                         <span className="flex flex-col leading-none">
                             <span className="font-heading text-base font-bold tracking-[0.18em] text-slate-900 dark:text-white">

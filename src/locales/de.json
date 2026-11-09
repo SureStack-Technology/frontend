@@ -38,6 +38,48 @@
     "heading": "Warum RISK Protocol?",
     "sub": "Die einzige Plattform, die Echtzeit-Volatilitätsanalysen mit dezentraler Risikobewertung kombiniert."
   },
+  "riskService": {
+    "eyebrow": "Risk as a Service",
+    "heading": "Ihr Risikoteam auf Abruf",
+    "sub": "Risikoexpertise auf institutionellem Niveau, ohne die Kosten eines eigenen Teams. Wir bewerten, überwachen und reagieren auf Risiken bei digitalen Vermögenswerten – damit Sie sicher handeln können.",
+    "items": [
+      {
+        "title": "Risikobewertung",
+        "description": "Kontinuierliche Bewertung von Wallets, Börsen und DeFi-Protokollen anhand realer Marktvolatilität und On-Chain-Intelligence."
+      },
+      {
+        "title": "Überwachung rund um die Uhr",
+        "description": "Überwachung Ihrer Risikoexposition rund um die Uhr, mit Warnmeldungen zu Exploits, Gegenparteiausfällen und abnormalen Marktbewegungen."
+      },
+      {
+        "title": "Incident Response",
+        "description": "Schnelle Eindämmung, On-Chain-Forensik und Wiederherstellungsberatung, wenn aus einer Bedrohung ein Vorfall wird."
+      },
+      {
+        "title": "Reporting & Compliance",
+        "description": "Prüfungsfähige Risikoberichte und Nachweisketten für Vorstände, Wirtschaftsprüfer und Aufsichtsbehörden."
+      }
+    ],
+    "why": {
+      "heading": "Warum Web3 RaaS braucht",
+      "items": [
+        {
+          "title": "Hochgeschwindigkeits-Exploits",
+          "description": "On-Chain-Angriffe erfolgen in Millisekunden; automatisierte Schutzmechanismen müssen Bedrohungen abfangen, bevor Gelder abfließen."
+        },
+        {
+          "title": "Von rechtlichem zu codebasiertem Vertrauen",
+          "description": "Der institutionelle Einstieg erfordert Echtzeit-Compliance-Nachweise und verifizierbare Referenzen, die direkt in Arbeitsabläufe eingebettet sind."
+        },
+        {
+          "title": "Unumkehrbarkeit",
+          "description": "Anders als Web2-Datenbanken lassen sich Blockchain-Transaktionen nach einer Schlüsselkompromittierung oder einem Smart-Contract-Abfluss nicht einfach rückgängig machen."
+        }
+      ]
+    },
+    "cta": "Mit einem Risikospezialisten sprechen",
+    "note": "SureStack bietet Risiko-Intelligence und Unterstützungsdienste – keine Versicherung und keine Erfolgsgarantie."
+  },
   "advantages": {
     "heading": "Wettbewerbsvorteil",
     "sub1": "Traditionelle Wettbewerber",

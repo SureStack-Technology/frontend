@@ -38,6 +38,48 @@
     "heading": "Why RISK Protocol?",
     "sub": "The only platform that combines real-time volatility analysis with decentralized risk assessment."
   },
+  "riskService": {
+    "eyebrow": "Risk as a Service",
+    "heading": "Your Risk Team, On Demand",
+    "sub": "Institutional-grade risk expertise without the cost of building an in-house team. We assess, monitor, and respond to digital asset risk so you can move with confidence.",
+    "items": [
+      {
+        "title": "Risk Assessment",
+        "description": "Continuous scoring of wallets, exchanges, and DeFi protocols using real-time market volatility and on-chain intelligence."
+      },
+      {
+        "title": "24/7 Monitoring",
+        "description": "Round-the-clock surveillance of your exposure, with alerts on exploits, counterparty distress, and abnormal market moves."
+      },
+      {
+        "title": "Incident Response",
+        "description": "Rapid containment, on-chain forensics, and recovery guidance when a threat becomes an incident."
+      },
+      {
+        "title": "Reporting & Compliance",
+        "description": "Audit-ready risk reports and evidence trails for boards, auditors, and regulators."
+      }
+    ],
+    "why": {
+      "heading": "Why Web3 Needs RaaS",
+      "items": [
+        {
+          "title": "High-Speed Exploits",
+          "description": "On-chain attacks happen in milliseconds; automated guardrails are required to intercept threats before funds drain."
+        },
+        {
+          "title": "Shift from Legal to Code Trust",
+          "description": "Institutional entry requires real-time compliance proofs and verifiable credentials embedded directly into workflows."
+        },
+        {
+          "title": "Irreversibility",
+          "description": "Unlike Web2 databases, blockchain transactions cannot easily be rolled back after a key compromise or smart contract drain."
+        }
+      ]
+    },
+    "cta": "Talk to a Risk Specialist",
+    "note": "SureStack provides risk intelligence and support services, not insurance or a guarantee of outcomes."
+  },
   "advantages": {
     "heading": "Competitive Advantage",
     "sub1": "Traditional Competitors",

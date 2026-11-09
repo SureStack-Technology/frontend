@@ -10,6 +10,7 @@ import Navigation from "./components/sections/Navigation";
 import SEO from './components/common/SEO';
 import Hero from "./components/sections/Hero";
 import Features from "./components/sections/Features";
+import RiskAsAService from "./components/sections/RiskAsAService";
 import Team from "./components/sections/Team";
 import Blog from "./components/sections/Blog";
 import EarlyBird from "./components/sections/EarlyBird";
@@ -64,6 +65,7 @@ const LandingPage = () => (
       <SEO titleKey="seo.home_title" descriptionKey="seo.home_description" />
       <Hero />
       <Features />
+      <RiskAsAService />
       <IndustryReport />
       {/* <Pricing/> */}
       <Team />
