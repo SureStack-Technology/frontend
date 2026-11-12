@@ -21,14 +21,14 @@
     "users": "Kayıtlar"
   },
   "hero": {
-    "head1": "Kripto Paranın Geleceği ",
-    "head2": "Kripto Para Risk Değerlendirmesi",
-    "sub": "Gerçek zamanlı piyasa oynaklığını risk puanlamasına ve sigorta fiyatlandırmasına entegre eden ilk ve tek platform. Rakipleri günlük olarak güncellerken, bu platform her 30 saniyede bir güncellenir.",
-    "learn-more": "Daha Fazla Bilgi Edinin",
-    "get-started": "Başlayın",
-    "faster": "Rakiplerden daha hızlı risk güncellemeleri",
-    "accuracy": "Talep doğruluk oranı",
-    "realtime": "Gerçek zamanlı izleme"
+    "head1": "Dijital Varlıklar için ",
+    "head2": "Risk Analizi",
+    "sub": "SureStack, işlem yapmadan önce zincir üstü riski değerlendirir: 50'den fazla veri kaynağıyla sürekli analiz edilen altı risk boyutu. Proaktif risk zekası.",
+    "learn-more": "Nasıl Çalıştığını Görün",
+    "get-started": "Demo Talep Edin",
+    "faster": "Analiz edilen risk boyutu",
+    "accuracy": "İzlenen veri kaynağı",
+    "realtime": "Kesintisiz izleme"
   },
   "techstack": {
     "heading": "Modern Bir Teknoloji Yığınıyla",

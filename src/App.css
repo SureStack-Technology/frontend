@@ -283,6 +283,52 @@ body::before {
     box-shadow: none;
   }
 
+  /* Hero globe canvas + projected city labels. */
+  .hero-globe-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(2, 6, 23, 0.96) 0%,
+      rgba(2, 6, 23, 0.9) 40%,
+      rgba(2, 6, 23, 0.45) 62%,
+      rgba(2, 6, 23, 0) 100%
+    );
+  }
+
+  .globe-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .globe-canvas.is-dragging {
+    cursor: grabbing;
+  }
+
+  .globe-labels {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .globe-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(226, 242, 255, 0.85);
+    text-shadow: 0 0 6px #020617, 0 0 2px #020617;
+    will-change: transform, opacity;
+  }
+
   /* ------------------------------------------------------------------
      Navigation — layered glass depth with a hover lift.
      Self-contained perspective() keeps descendants' stacking intact.

@@ -21,14 +21,14 @@
     "users": "Inscriptions"
   },
   "hero": {
-    "head1": "Die Zukunft der ",
-    "head2": "Krypto-Risikobewertung",
-    "sub": "Die erste und einzige Plattform, die Echtzeit-Marktvolatilität in das Risikoscoring und die Versicherungsprämien integriert. Updates alle 30 Sekunden, während Wettbewerber nur täglich aktualisieren.",
-    "learn-more": "En savoir plus",
-    "get-started": "Jetzt starten",
-    "faster": "Schnellere Risiko-Updates als die Konkurrenz",
-    "accuracy": "Genauigkeitsrate der Ansprüche",
-    "realtime": "Echtzeit-Überwachung"
+    "head1": "Analyse des risques pour ",
+    "head2": "les actifs numériques",
+    "sub": "SureStack évalue le risque on-chain avant toute interaction : six dimensions de risque analysées en continu via plus de 50 sources de données. Une intelligence de risque proactive.",
+    "learn-more": "Voir comment ça marche",
+    "get-started": "Demander une démo",
+    "faster": "Dimensions de risque analysées",
+    "accuracy": "Sources de données surveillées",
+    "realtime": "Surveillance continue"
   },
   "techstack": {
     "heading": "Propulsé par une stack moderne",

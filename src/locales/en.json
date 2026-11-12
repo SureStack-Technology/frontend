@@ -21,14 +21,14 @@
     "users": "Registrations"
   },
   "hero": {
-    "head1": "The Future of ",
-    "head2": "Crypto Risk Assessment",
-    "sub": "First and only platform integrating real-time market volatility into risk scoring and insurance pricing. Updates every 30 seconds while competitors update daily.",
-    "learn-more": "Learn More",
-    "get-started": "Get Started",
-    "faster": "Faster risk updates than competitors",
-    "accuracy": "Claims accuracy rate",
-    "realtime": "Real-time monitoring"
+    "head1": "Risk Analysis for ",
+    "head2": "Digital Assets",
+    "sub": "SureStack scores on-chain risk before you interact: six risk dimensions evaluated continuously across 50+ data sources. Proactive risk intelligence.",
+    "learn-more": "See How It Works",
+    "get-started": "Request a Demo",
+    "faster": "Risk dimensions analysed",
+    "accuracy": "Data sources monitored",
+    "realtime": "Continuous monitoring"
   },
   "techstack": {
     "heading": "Powered by a Modern Stack",

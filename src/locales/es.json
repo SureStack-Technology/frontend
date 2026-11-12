@@ -17,14 +17,14 @@
     "users": "Registros"
   },
   "hero": {
-    "head1": "El futuro de ",
-    "head2": "Evaluación de riesgos de criptomonedas",
-    "sub": "Primera y única plataforma que integra la volatilidad del mercado en tiempo real en la calificación de riesgo y la fijación de precios de seguros. Se actualiza cada 30 segundos, mientras que la competencia lo hace a diario.",
-    "learn-more": "Más información",
-    "get-started": "Comienza",
-    "faster": "Actualizaciones de riesgos más rápidas que la competencia",
-    "accuracy": "Tasa de precisión de las reclamaciones",
-    "realtime": "Monitoreo en tiempo real"
+    "head1": "Análisis de riesgos para ",
+    "head2": "los activos digitales",
+    "sub": "SureStack evalúa el riesgo on-chain antes de que interactúes: seis dimensiones de riesgo analizadas de forma continua con más de 50 fuentes de datos. Inteligencia de riesgo proactiva.",
+    "learn-more": "Cómo funciona",
+    "get-started": "Solicitar una demo",
+    "faster": "Dimensiones de riesgo analizadas",
+    "accuracy": "Fuentes de datos monitorizadas",
+    "realtime": "Monitorización continua"
   },
   "techstack": {
     "heading": "Impulsado por un stack moderno",

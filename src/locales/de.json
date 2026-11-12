@@ -21,14 +21,14 @@
     "users": "Registrierungen"
   },
   "hero": {
-    "head1": "Die Zukunft der ",
-    "head2": "Krypto-Risikobewertung",
-    "sub": "Die erste und einzige Plattform, die Echtzeit-Marktvolatilität in das Risikoscoring und die Versicherungsprämien integriert. Updates alle 30 Sekunden, während Wettbewerber nur täglich aktualisieren.",
-    "learn-more": "Mehr erfahren",
-    "get-started": "Jetzt starten",
-    "faster": "Schnellere Risiko-Updates als die Konkurrenz",
-    "accuracy": "Genauigkeitsrate der Ansprüche",
-    "realtime": "Echtzeit-Überwachung"
+    "head1": "Risikoanalyse für ",
+    "head2": "digitale Vermögenswerte",
+    "sub": "SureStack bewertet On-Chain-Risiken, bevor Sie interagieren: sechs Risikodimensionen, kontinuierlich aus über 50 Datenquellen ausgewertet. Proaktive Risiko-Intelligence.",
+    "learn-more": "So funktioniert es",
+    "get-started": "Demo anfragen",
+    "faster": "Analysierte Risikodimensionen",
+    "accuracy": "Überwachte Datenquellen",
+    "realtime": "Kontinuierliche Überwachung"
   },
   "techstack": {
     "heading": "Angetrieben von einem modernen Stack",
