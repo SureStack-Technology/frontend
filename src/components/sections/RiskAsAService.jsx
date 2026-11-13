@@ -46,9 +46,6 @@ const RiskAsAService = () => {
     <section id="risk-as-a-service" className="py-20">
       <div className="glass-card mx-auto max-w-7xl p-6 sm:p-8 lg:p-10">
         <div className="mb-16 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">
-            {t("riskService.eyebrow")}
-          </p>
           <h2 className="mb-4 text-3xl font-heading text-slate-900 sm:text-4xl dark:text-white">
             {t("riskService.heading")}
           </h2>

@@ -39,8 +39,7 @@
     "sub": "The only platform that combines real-time volatility analysis with decentralized risk assessment."
   },
   "riskService": {
-    "eyebrow": "Risk as a Service",
-    "heading": "Your Risk Team, On Demand",
+    "heading": "(RaaS) Risk as a Service",
     "sub": "Institutional-grade risk expertise without the cost of building an in-house team. We assess, monitor, and respond to digital asset risk so you can move with confidence.",
     "items": [
       {
@@ -160,8 +159,8 @@
         "eaLabel": "Early Access",
         "eaText": "Lock in this price for as long as you're a member",
         "includes": "Includes:",
-        "features": ["Real-time market information", "News & alerts", "Community access","null","null","null"],
-        "cta":"Get Started Free"
+        "features": ["Real-time market information", "News & alerts", "Community access", "null", "null", "null"],
+        "cta": "Get Started Free"
       },
       "starter": {
         "name": "Starter",
@@ -171,8 +170,8 @@
         "eaLabel": "First 100 members",
         "eaText": "Lock in this price for as long as you're a member",
         "includes": "Key Features:",
-        "features": ["Real-time wallet & exchange monitoring", "Smart contract risk analysis","Incident detection & alerts","Claims support & guidance","Email support","null"],
-        "cta":"Join Starter"
+        "features": ["Real-time wallet & exchange monitoring", "Smart contract risk analysis", "Incident detection & alerts", "Claims support & guidance", "Email support", "null"],
+        "cta": "Join Starter"
       },
       "growth": {
         "name": "Growth",
@@ -181,8 +180,8 @@
         "eaLabel": "First 100 members",
         "eaText": "Lock in this price for as long as you're a member",
         "includes": "Everything in Starter, plus:",
-        "features": ["DeFi protocol risk scoring", "Exchange risk monitoring", "Phishing and scam protection","Priority claims processing","24/7 live chat support","null"],
-        "cta":"Choose Growth"
+        "features": ["DeFi protocol risk scoring", "Exchange risk monitoring", "Phishing and scam protection", "Priority claims processing", "24/7 live chat support", "null"],
+        "cta": "Choose Growth"
       },
       "pro": {
         "name": "Pro",
@@ -191,8 +190,8 @@
         "eaLabel": "First 100 members",
         "eaText": "Lock in this price for as long as you're a member",
         "includes": "Everything in Growth, plus:",
-        "features": ["Advanced threat intelligence", "On-chain forensics & analytics", "Custom risk alerts & reporting","Dedicated claims manager","Priority incident response","null"],
-        "cta":"Choose Pro"
+        "features": ["Advanced threat intelligence", "On-chain forensics & analytics", "Custom risk alerts & reporting", "Dedicated claims manager", "Priority incident response", "null"],
+        "cta": "Choose Pro"
       },
       "enterprise": {
         "name": "Enterprise",
@@ -202,8 +201,8 @@
         "eaLabel": "First 100 members",
         "eaText": "Lock in this price for as long as you're a member",
         "includes": "Everything in Pro, plus:",
-        "features": ["Dedicated account team", "Service level commitments","Advanced integration(API)","Compliance and audit support","null","null"],
-        "cta":"Contact Sales"
+        "features": ["Dedicated account team", "Service level commitments", "Advanced integration(API)", "Compliance and audit support", "null", "null"],
+        "cta": "Contact Sales"
       }
     }
   },

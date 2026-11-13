@@ -39,8 +39,7 @@
     "sub": "Gerçek zamanlı volatilite analizini merkeziyetsiz risk değerlendirmesiyle birleştiren tek platform?"
   },
   "riskService": {
-    "eyebrow": "Hizmet Olarak Risk",
-    "heading": "Risk Ekibiniz, Talep Üzerine",
+    "heading": "(RaaS) Hizmet Olarak Risk",
     "sub": "Kendi ekibinizi kurmanın maliyeti olmadan kurumsal düzeyde risk uzmanlığı. Dijital varlık risklerini değerlendiriyor, izliyor ve yönetiyoruz; siz güvenle ilerleyin.",
     "items": [
       {
