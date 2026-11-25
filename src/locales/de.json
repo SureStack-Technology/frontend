@@ -3,9 +3,12 @@
     "home_title": "SureStack RISK Protokoll | Krypto-Risikobewertung in Echtzeit",
     "home_description": "Die erste DeFi-Plattform, die Marktvolatilität in Echtzeit in die Risikobewertung integriert. Aktualisierung alle 30 Sekunden.",
     "dashboard_title": "Risiko-Terminal & Live-Überwachung | SureStack",
-    "keywords": "Krypto-Risikobewertung, DeFi-Risikobewertung, Echtzeit-Krypto-Volatilität, Smart-Contract-Risikoanalyse, institutioneller Schutz digitaler Vermögenswerte, On-Chain-Forensik, SureStack RISK-Protokoll, Krypto-Marktüberwachung"
+    "keywords": "Krypto-Risikobewertung, DeFi-Risikobewertung, Echtzeit-Krypto-Volatilität, Smart-Contract-Risikoanalyse, institutioneller Schutz digitaler Vermögenswerte, On-Chain-Forensik, SureStack RISK-Protokoll, Krypto-Marktüberwachung",
+    "risk_title": "Token-Risiko-Monitor | SureStack",
+    "risk_description": "Live-Risikowerte für Krypto-Token von der SureStack Assessment Engine."
   },
   "nav": {
+    "risk": "Risiko-Monitor",
     "features": "Funktionen",
     "pricing": "Preisgestaltung",
     "values": "Werte",
@@ -205,6 +208,30 @@
         "cta": "Vertrieb kontaktieren"
       }
     }
+  },
+  "riskTable": {
+    "title": "Token-Risiko-Monitor",
+    "subtitle": "Live-Marktdaten, bewertet von der SureStack Assessment Engine anhand von sechs Risikodimensionen.",
+    "refresh": "Aktualisieren",
+    "refreshing": "Wird aktualisiert…",
+    "asset": "Anlage",
+    "price": "Preis",
+    "change24h": "24 h",
+    "riskScore": "Risikowert",
+    "forecast": "Prognose",
+    "status": "Status",
+    "loading": "Token werden bewertet…",
+    "error": "Risikowerte konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "empty": "Keine Token verfügbar.",
+    "lastUpdated": "Aktualisiert",
+    "model": "Modell",
+    "disclaimer": "Die Werte dienen nur zur Information und stellen keine Finanzberatung dar.",
+    "unavailable": "Nicht verfügbar",
+    "low": "Niedrig",
+    "moderate": "Mäßig",
+    "elevated": "Erhöht",
+    "high": "Hoch"
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

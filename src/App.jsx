@@ -24,6 +24,7 @@ import Values from './components/sections/Values';
 import Pricing from './components/sections/Pricing';
 
 import UserMaintenance from './pages/UserMaintenance';
+import RiskPage from './pages/RiskPage';
 import NotFound from './pages/NotFound';
 
 import useAuthStore from './stores/useAuthStore';
@@ -86,6 +87,7 @@ const AppContent = () => {
             <main id="main-content" tabIndex={-1} className="outline-none">
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
+                    <Route path="/risk" element={<RiskPage />} />
                     <Route
                         path="/dashboard"
                         element={<PrivateRoute element={Dashboard} />}

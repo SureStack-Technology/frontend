@@ -22,6 +22,20 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  server: {
+    proxy: {
+      '/risk-api': {
+        target: 'https://api.surestack.tech',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/risk-api/, ''),
+      },
+      '/market-api': {
+        target: 'https://api.coingecko.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/market-api/, '/api/v3'),
+      },
+    },
+  },
   build: {
     rollupOptions: {
       output: {

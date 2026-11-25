@@ -3,9 +3,12 @@
     "home_title": "SureStack RISK Protocol | Real-Time Crypto Risk Assessment",
     "home_description": "The first DeFi platform integrating real-time market volatility into risk scoring. Update every 30 seconds.",
     "dashboard_title": "Risk Terminal & Live Monitoring | SureStack",
-    "keywords": "crypto risk assessment, DeFi risk scoring, real-time crypto volatility, smart contract risk analysis, institutional digital asset protection, on-chain forensics, SureStack RISK protocol, crypto market monitoring"
+    "keywords": "crypto risk assessment, DeFi risk scoring, real-time crypto volatility, smart contract risk analysis, institutional digital asset protection, on-chain forensics, SureStack RISK protocol, crypto market monitoring",
+    "risk_title": "Token Risk Monitor | SureStack",
+    "risk_description": "Live crypto token risk scores from the SureStack Assessment Engine."
   },
   "nav": {
+    "risk": "Risk Monitor",
     "features": "Features",
     "pricing": "Pricing",
     "values": "Values",
@@ -205,6 +208,30 @@
         "cta": "Contact Sales"
       }
     }
+  },
+  "riskTable": {
+    "title": "Token Risk Monitor",
+    "subtitle": "Live market data scored by the SureStack Assessment Engine across six risk dimensions.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "asset": "Asset",
+    "price": "Price",
+    "change24h": "24h",
+    "riskScore": "Risk score",
+    "forecast": "Forecast",
+    "status": "Status",
+    "loading": "Scoring tokens…",
+    "error": "Could not load risk scores.",
+    "retry": "Try again",
+    "empty": "No tokens available.",
+    "lastUpdated": "Updated",
+    "model": "Model",
+    "disclaimer": "Scores are informational and do not constitute financial advice.",
+    "unavailable": "Unavailable",
+    "low": "Low",
+    "moderate": "Moderate",
+    "elevated": "Elevated",
+    "high": "High"
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

@@ -3,9 +3,12 @@
     "home_title": "Protocole SureStack RISK | Évaluation des Risques Crypto en Temps Réel",
     "home_description": "La première plateforme DeFi intégrant la volatilité du marché en temps réel dans l'évaluation des risques. Mise à jour toutes les 30 secondes.",
     "dashboard_title": "Terminal de Risques & Surveillance en Direct | SureStack",
-    "keywords": "évaluation des risques crypto, notation des risques DeFi, volatilité crypto en temps réel, analyse des risques des contrats intelligents, protection institutionnelle des actifs numériques, investigation on-chain, protocole SureStack RISK, surveillance du marché crypto"
+    "keywords": "évaluation des risques crypto, notation des risques DeFi, volatilité crypto en temps réel, analyse des risques des contrats intelligents, protection institutionnelle des actifs numériques, investigation on-chain, protocole SureStack RISK, surveillance du marché crypto",
+    "risk_title": "Moniteur de risque des tokens | SureStack",
+    "risk_description": "Scores de risque des tokens crypto en direct du SureStack Assessment Engine."
   },
   "nav": {
+    "risk": "Moniteur de risque",
     "features": "Funktionen",
     "pricing": "Tarification",
     "values": "Werte",
@@ -205,6 +208,30 @@
         "cta": "Contacter le service commercial"
       }
     }
+  },
+  "riskTable": {
+    "title": "Moniteur de risque des tokens",
+    "subtitle": "Données de marché en direct évaluées par le SureStack Assessment Engine selon six dimensions de risque.",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation…",
+    "asset": "Actif",
+    "price": "Prix",
+    "change24h": "24 h",
+    "riskScore": "Score de risque",
+    "forecast": "Prévision",
+    "status": "Statut",
+    "loading": "Évaluation des tokens…",
+    "error": "Impossible de charger les scores de risque.",
+    "retry": "Réessayer",
+    "empty": "Aucun token disponible.",
+    "lastUpdated": "Mis à jour",
+    "model": "Modèle",
+    "disclaimer": "Les scores sont fournis à titre informatif et ne constituent pas un conseil financier.",
+    "unavailable": "Indisponible",
+    "low": "Faible",
+    "moderate": "Modéré",
+    "elevated": "Assez élevé",
+    "high": "Très élevé"
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

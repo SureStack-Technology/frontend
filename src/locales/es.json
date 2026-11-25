@@ -3,9 +3,12 @@
     "home_title": "Protocolo SureStack RISK | Evaluación de Riesgos Cripto en Tiempo Real",
     "home_description": "La primera plataforma DeFi que integra la volatilidad del mercado en tiempo real en la puntuación de riesgos. Actualización cada 30 segundos.",
     "dashboard_title": "Terminal de Riesgos y Monitoreo en Vivo | SureStack",
-    "keywords": "evaluación de riesgos cripto, puntuación de riesgos DeFi, volatilidad cripto en tiempo real, análisis de riesgos de contratos inteligentes, protección de activos digitales institucionales, análisis forense on-chain, protocolo SureStack RISK, monitoreo del mercado cripto"
+    "keywords": "evaluación de riesgos cripto, puntuación de riesgos DeFi, volatilidad cripto en tiempo real, análisis de riesgos de contratos inteligentes, protección de activos digitales institucionales, análisis forense on-chain, protocolo SureStack RISK, monitoreo del mercado cripto",
+    "risk_title": "Monitor de riesgo de tokens | SureStack",
+    "risk_description": "Puntuaciones de riesgo de tokens cripto en vivo del SureStack Assessment Engine."
   },
   "nav": {
+    "risk": "Monitor de riesgo",
     "features": "Funcionalidades",
     "pricing": "Precios",
     "values": "Valores",
@@ -201,6 +204,30 @@
         "cta": "Contactar a Ventas"
       }
     }
+  },
+  "riskTable": {
+    "title": "Monitor de riesgo de tokens",
+    "subtitle": "Datos de mercado en vivo evaluados por el SureStack Assessment Engine en seis dimensiones de riesgo.",
+    "refresh": "Actualizar",
+    "refreshing": "Actualizando…",
+    "asset": "Activo",
+    "price": "Precio",
+    "change24h": "24 h",
+    "riskScore": "Puntuación de riesgo",
+    "forecast": "Pronóstico",
+    "status": "Estado",
+    "loading": "Evaluando tokens…",
+    "error": "No se pudieron cargar las puntuaciones de riesgo.",
+    "retry": "Reintentar",
+    "empty": "No hay tokens disponibles.",
+    "lastUpdated": "Actualizado",
+    "model": "Modelo",
+    "disclaimer": "Las puntuaciones son informativas y no constituyen asesoramiento financiero.",
+    "unavailable": "No disponible",
+    "low": "Bajo",
+    "moderate": "Moderado",
+    "elevated": "Elevado",
+    "high": "Alto"
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

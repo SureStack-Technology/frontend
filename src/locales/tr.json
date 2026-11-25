@@ -3,9 +3,12 @@
     "home_title": "SureStack RISK Protokolü | Gerçek Zamanlı Kripto Risk Değerlendirmesi",
     "home_description": "Gerçek zamanlı piyasa volatilitesini risk puanlamasına entegre eden ilk DeFi platformu. Her 30 saniyede bir güncelleme.",
     "dashboard_title": "Risk Terminali ve Canlı İzleme | SureStack",
-    "keywords": "kripto risk değerlendirmesi, DeFi risk puanlaması, gerçek zamanlı kripto volatilitesi, akıllı sözleşme risk analizi, kurumsal dijital varlık koruması, zincir üstü adli bilişim, SureStack RISK protokolü, kripto piyasa izleme"
+    "keywords": "kripto risk değerlendirmesi, DeFi risk puanlaması, gerçek zamanlı kripto volatilitesi, akıllı sözleşme risk analizi, kurumsal dijital varlık koruması, zincir üstü adli bilişim, SureStack RISK protokolü, kripto piyasa izleme",
+    "risk_title": "Token Risk Monitörü | SureStack",
+    "risk_description": "SureStack Assessment Engine'den canlı kripto token risk puanları."
   },
   "nav": {
+    "risk": "Risk Monitörü",
     "features": "Özellikler",
     "pricing": "Fiyatlandırma",
     "values": "Değerler",
@@ -205,6 +208,30 @@
         "cta": "Satışla İletişime Geçin"
       }
     }
+  },
+  "riskTable": {
+    "title": "Token Risk Monitörü",
+    "subtitle": "Altı risk boyutunda SureStack Assessment Engine tarafından puanlanan canlı piyasa verileri.",
+    "refresh": "Yenile",
+    "refreshing": "Yenileniyor…",
+    "asset": "Varlık",
+    "price": "Fiyat",
+    "change24h": "24s",
+    "riskScore": "Risk puanı",
+    "forecast": "Tahmin",
+    "status": "Durum",
+    "loading": "Tokenlar puanlanıyor…",
+    "error": "Risk puanları yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": "Kullanılabilir token yok.",
+    "lastUpdated": "Güncellendi",
+    "model": "Model",
+    "disclaimer": "Puanlar yalnızca bilgilendirme amaçlıdır ve yatırım tavsiyesi niteliği taşımaz.",
+    "unavailable": "Kullanılamıyor",
+    "low": "Düşük",
+    "moderate": "Orta",
+    "elevated": "Yükselmiş",
+    "high": "Yüksek"
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

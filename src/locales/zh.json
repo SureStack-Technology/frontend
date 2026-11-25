@@ -3,9 +3,12 @@
     "home_title": "SureStack RISK 协议 | 实时加密风险评估",
     "home_description": "首个将实时市场波动率整合到风险评分中的 DeFi 平台。每 30 秒更新一次。",
     "dashboard_title": "风险终端与实时监控 | SureStack",
-    "keywords": "加密风险评估, DeFi 风险评分, 实时加密波动率, 智能合约风险分析, 机构级数字资产保护, 链上取证, SureStack RISK 协议, 加密市场监控"
+    "keywords": "加密风险评估, DeFi 风险评分, 实时加密波动率, 智能合约风险分析, 机构级数字资产保护, 链上取证, SureStack RISK 协议, 加密市场监控",
+    "risk_title": "代币风险监控 | SureStack",
+    "risk_description": "来自 SureStack Assessment Engine 的实时加密代币风险评分。"
   },
   "nav": {
+    "risk": "风险监控",
     "features": "核心功能",
     "pricing": "定价",
     "values": "核心价值",
@@ -205,6 +208,30 @@
         "cta": "联系销售"
       }
     }
+  },
+  "riskTable": {
+    "title": "代币风险监控",
+    "subtitle": "由 SureStack Assessment Engine 依据六大风险维度对实时市场数据进行评分。",
+    "refresh": "刷新",
+    "refreshing": "刷新中…",
+    "asset": "资产",
+    "price": "价格",
+    "change24h": "24小时",
+    "riskScore": "风险评分",
+    "forecast": "预测",
+    "status": "状态",
+    "loading": "正在评估代币…",
+    "error": "无法加载风险评分。",
+    "retry": "重试",
+    "empty": "暂无可用的代币。",
+    "lastUpdated": "更新时间",
+    "model": "模型",
+    "disclaimer": "评分仅供参考，不构成财务建议。",
+    "unavailable": "不可用",
+    "low": "低",
+    "moderate": "中等",
+    "elevated": "较高",
+    "high": "高"
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

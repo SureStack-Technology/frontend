@@ -49,6 +49,7 @@ const Navigation = () => {
     // external → new tab, action → login/logout control.
     const navItems = [
         { type: 'anchor', href: "#features", label: t('nav.features'), protected: false },
+        { type: 'route', to: '/risk', label: t('nav.risk'), protected: false },
         {
             type: 'anchor',
             href: "#industry-report",
