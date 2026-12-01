@@ -231,7 +231,33 @@
     "low": "Düşük",
     "moderate": "Orta",
     "elevated": "Yükselmiş",
-    "high": "Yüksek"
+    "high": "Yüksek",
+    "info": {
+      "button": "Risk monitörü hakkında",
+      "title": "Risk monitörü nasıl çalışır",
+      "intro": "Bu sayfa SureStack'in (RaaS) Risk as a Service hizmetinin canlı bir demosudur: on büyük token için gerçek piyasa verileri, SureStack Assessment Engine tarafından gerçek zamanlı puanlanır.",
+      "what": {
+        "title": "Neler görüyorsunuz",
+        "body": "Her satır canlı piyasa verilerini — fiyat, 24 saatlik değişim, hacim ve volatilite — 0 ile 100 arasındaki bir risk puanıyla birleştirir. Tahmin sütunları, motorun bu puanın önümüzdeki saat, gün ve hafta içinde nereye gitmesini beklediğini gösterir."
+      },
+      "how": {
+        "title": "Puan nasıl hesaplanır",
+        "body": "Assessment Engine piyasa özelliklerini tek bir risk puanına dönüştürür; yüksek sayı daha fazla risk anlamına gelir. Durum sütunu sonucu hangi puanlama arka ucunun ürettiğini gösterir, model sürümü ise tablonun altında yer alır."
+      },
+      "bands": {
+        "title": "Risk aralıkları",
+        "low": "0–54 · Sakin koşullar, sınırlı risk sinyali.",
+        "moderate": "55–69 · İzlenmesi gereken bir miktar volatilite veya karışık sinyaller.",
+        "elevated": "70–84 · Belirgin risk sinyalleri; pozisyonlarda ekstra dikkat.",
+        "high": "85–100 · Güçlü risk sinyalleri ve önemli düşüş potansiyeli."
+      },
+      "raas": {
+        "title": "RaaS üzerine kurulu",
+        "body": "Bu monitör (RaaS) Risk as a Service'in arayüzlerinden biridir. Aynı motor API üzerinden portföyleri, borsaları ve karşı tarafları puanlar; her puanla birlikte tahmin ve açıklamalar döndürür."
+      },
+      "close": "Bilgiyi kapat",
+      "closeAction": "Anladım"
+    }
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

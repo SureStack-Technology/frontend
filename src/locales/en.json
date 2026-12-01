@@ -231,7 +231,33 @@
     "low": "Low",
     "moderate": "Moderate",
     "elevated": "Elevated",
-    "high": "High"
+    "high": "High",
+    "info": {
+      "button": "About the risk monitor",
+      "title": "How the risk monitor works",
+      "intro": "This page is a live demo of SureStack's (RaaS) Risk as a Service: real market data for ten major tokens, scored in real time by the SureStack Assessment Engine.",
+      "what": {
+        "title": "What you're seeing",
+        "body": "Each row combines live market data — price, 24-hour change, volume and volatility — with a risk score from 0 to 100. The forecast columns show where the engine expects that score to move over the next hour, day and week."
+      },
+      "how": {
+        "title": "How the score is calculated",
+        "body": "The Assessment Engine converts market features into a single risk score, where a higher number means more risk. The Status column shows which scoring backend produced the result, and the model version is listed below the table."
+      },
+      "bands": {
+        "title": "Risk bands",
+        "low": "0–54 · Calm conditions with limited risk signals.",
+        "moderate": "55–69 · Some volatility or mixed signals worth watching.",
+        "elevated": "70–84 · Clear risk signals; treat positions with extra caution.",
+        "high": "85–100 · Strong risk signals and significant downside potential."
+      },
+      "raas": {
+        "title": "Built on RaaS",
+        "body": "This monitor is one surface of (RaaS) Risk as a Service. The same engine scores portfolios, exchanges and counterparties through the API, returning forecasts and explanations alongside each score."
+      },
+      "close": "Close information",
+      "closeAction": "Got it"
+    }
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

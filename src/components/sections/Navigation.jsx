@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Menu, X, Shield, LogIn, LogOut } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import LoginModal from '../auth/LoginModal';
@@ -13,6 +13,21 @@ const Navigation = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false); // State for the Login Modal
     const { t } = useLanguageStore();
+
+    // Section anchors live on the landing page. When a visitor arrives from
+    // another route (e.g. /risk), scroll to the requested section after the
+    // landing page has mounted.
+    const previousPath = useRef(location.pathname);
+    useEffect(() => {
+        const cameFromOtherRoute = previousPath.current !== location.pathname;
+        previousPath.current = location.pathname;
+
+        if (!cameFromOtherRoute || location.pathname !== '/' || !location.hash) return;
+
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ block: 'start' });
+    }, [location.pathname, location.hash]);
 
     // t() returns the key itself when a locale is missing; fall back to English.
     const tt = (key, fallback) => {
@@ -87,7 +102,7 @@ const Navigation = () => {
     };
 
     const isActive = (item) => {
-        if (item.type === 'anchor') return location.hash === item.href;
+        if (item.type === 'anchor') return location.pathname === '/' && location.hash === item.href;
         if (item.type === 'route') return location.pathname === item.to;
         return false;
     };
@@ -217,10 +232,20 @@ const Navigation = () => {
         }
 
         if (item.type === 'anchor') {
+            // On the landing page a plain hash jump is enough; from any other
+            // route, navigate back home with the hash so the section exists.
+            if (location.pathname === '/') {
+                return (
+                    <a href={item.href} onClick={() => setIsMenuOpen(false)} className={classes} aria-current={ariaCurrent}>
+                        {item.label}
+                    </a>
+                );
+            }
+
             return (
-                <a href={item.href} onClick={() => setIsMenuOpen(false)} className={classes} aria-current={ariaCurrent}>
+                <Link to={`/${item.href}`} onClick={() => setIsMenuOpen(false)} className={classes} aria-current={ariaCurrent}>
                     {item.label}
-                </a>
+                </Link>
             );
         }
 

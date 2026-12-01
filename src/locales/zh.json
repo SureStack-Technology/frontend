@@ -231,7 +231,33 @@
     "low": "低",
     "moderate": "中等",
     "elevated": "较高",
-    "high": "高"
+    "high": "高",
+    "info": {
+      "button": "关于风险监控",
+      "title": "风险监控如何运作",
+      "intro": "本页面是 SureStack (RaaS) Risk as a Service 的实时演示：十大代币的真实市场数据，由 SureStack Assessment Engine 实时评分。",
+      "what": {
+        "title": "你正在查看的内容",
+        "body": "每一行都将实时市场数据——价格、24 小时涨跌幅、成交量和波动率——与 0 到 100 的风险评分结合在一起。预测列显示引擎预计该评分在未来 1 小时、1 天和 1 周内的走向。"
+      },
+      "how": {
+        "title": "评分如何计算",
+        "body": "Assessment Engine 将市场特征转换为单一风险评分，数值越高代表风险越大。状态列显示该结果由哪个评分后端生成，模型版本列在表格下方。"
+      },
+      "bands": {
+        "title": "风险区间",
+        "low": "0–54 · 市场平稳，风险信号有限。",
+        "moderate": "55–69 · 存在一定波动或混杂信号，值得关注。",
+        "elevated": "70–84 · 风险信号明显，持仓需格外谨慎。",
+        "high": "85–100 · 风险信号强烈，下行潜力显著。"
+      },
+      "raas": {
+        "title": "基于 RaaS 构建",
+        "body": "本监控是 (RaaS) Risk as a Service 的一个展示界面。同一个引擎可通过 API 为投资组合、交易所和交易对手评分，并在每个评分旁提供预测与解释。"
+      },
+      "close": "关闭信息",
+      "closeAction": "知道了"
+    }
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

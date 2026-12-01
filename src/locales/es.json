@@ -227,7 +227,33 @@
     "low": "Bajo",
     "moderate": "Moderado",
     "elevated": "Elevado",
-    "high": "Alto"
+    "high": "Alto",
+    "info": {
+      "button": "Acerca del monitor de riesgo",
+      "title": "Cómo funciona el monitor de riesgo",
+      "intro": "Esta página es una demo en vivo de (RaaS) Risk as a Service de SureStack: datos de mercado reales de diez tokens principales, evaluados en tiempo real por el SureStack Assessment Engine.",
+      "what": {
+        "title": "Lo que estás viendo",
+        "body": "Cada fila combina datos de mercado en vivo —precio, variación de 24 horas, volumen y volatilidad— con una puntuación de riesgo de 0 a 100. Las columnas de pronóstico muestran hacia dónde espera el motor que se mueva esa puntuación en la próxima hora, día y semana."
+      },
+      "how": {
+        "title": "Cómo se calcula la puntuación",
+        "body": "El Assessment Engine convierte las características del mercado en una única puntuación de riesgo, donde un número más alto significa más riesgo. La columna Estado muestra qué backend de evaluación generó el resultado y la versión del modelo aparece bajo la tabla."
+      },
+      "bands": {
+        "title": "Bandas de riesgo",
+        "low": "0–54 · Condiciones tranquilas con pocas señales de riesgo.",
+        "moderate": "55–69 · Cierta volatilidad o señales mixtas que conviene vigilar.",
+        "elevated": "70–84 · Señales de riesgo claras; trata las posiciones con precaución adicional.",
+        "high": "85–100 · Señales de riesgo fuertes y un potencial bajista significativo."
+      },
+      "raas": {
+        "title": "Construido sobre RaaS",
+        "body": "Este monitor es una de las superficies de (RaaS) Risk as a Service. El mismo motor evalúa carteras, exchanges y contrapartes a través de la API, devolviendo pronósticos y explicaciones junto a cada puntuación."
+      },
+      "close": "Cerrar información",
+      "closeAction": "Entendido"
+    }
   },
   "footer": {
     "heading": "SureStack Risk Protocol",

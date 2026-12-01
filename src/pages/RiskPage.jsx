@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import SEO from '../components/common/SEO';
+import RiskInfoModal from '../components/common/RiskInfoModal';
 import useLanguageStore from '../stores/useLanguageStore';
 import { fetchMarketData } from '../services/marketService';
 import { assessTokens } from '../services/riskService';
@@ -166,6 +167,7 @@ const RiskPage = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [updatedAt, setUpdatedAt] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [showInfo, setShowInfo] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -220,17 +222,31 @@ const RiskPage = () => {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={refresh}
-            disabled={isLoading}
-            aria-label={t('riskTable.refresh')}
-            className="btn-secondary shrink-0 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-65"
-          >
-            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
-            {isLoading ? t('riskTable.refreshing') : t('riskTable.refresh')}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowInfo(true)}
+              aria-label={t('riskTable.info.button')}
+              title={t('riskTable.info.button')}
+              aria-haspopup="dialog"
+              className="btn-secondary px-3 py-2"
+            >
+              <span aria-hidden="true" className="text-lg font-bold leading-none">?</span>
+            </button>
+            <button
+              type="button"
+              onClick={refresh}
+              disabled={isLoading}
+              aria-label={isLoading ? t('riskTable.refreshing') : t('riskTable.refresh')}
+              title={t('riskTable.refresh')}
+              className="btn-secondary px-3 py-2 disabled:cursor-not-allowed disabled:opacity-65"
+            >
+              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
+            </button>
+          </div>
         </div>
+
+        <RiskInfoModal isOpen={showInfo} onClose={() => setShowInfo(false)} />
 
         {phase === 'error' ? (
           <div role="alert" className="panel p-6 sm:p-8">

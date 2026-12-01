@@ -231,7 +231,33 @@
     "low": "Faible",
     "moderate": "Modéré",
     "elevated": "Assez élevé",
-    "high": "Très élevé"
+    "high": "Très élevé",
+    "info": {
+      "button": "À propos du moniteur de risque",
+      "title": "Comment fonctionne le moniteur de risque",
+      "intro": "Cette page est une démo en direct de (RaaS) Risk as a Service de SureStack : des données de marché réelles pour dix tokens majeurs, évaluées en temps réel par le SureStack Assessment Engine.",
+      "what": {
+        "title": "Ce que vous voyez",
+        "body": "Chaque ligne associe des données de marché en direct — prix, variation sur 24 heures, volume et volatilité — à un score de risque de 0 à 100. Les colonnes de prévision indiquent l'évolution attendue de ce score dans l'heure, la journée et la semaine à venir."
+      },
+      "how": {
+        "title": "Comment le score est calculé",
+        "body": "L'Assessment Engine transforme les caractéristiques du marché en un score de risque unique : plus le chiffre est élevé, plus le risque est important. La colonne Statut indique le backend d'évaluation utilisé, et la version du modèle figure sous le tableau."
+      },
+      "bands": {
+        "title": "Niveaux de risque",
+        "low": "0–54 · Conditions calmes, peu de signaux de risque.",
+        "moderate": "55–69 · Une certaine volatilité ou des signaux mitigés à surveiller.",
+        "elevated": "70–84 · Signaux de risque marqués ; prudence renforcée sur les positions.",
+        "high": "85–100 · Signaux de risque forts et potentiel de baisse important."
+      },
+      "raas": {
+        "title": "Bâti sur RaaS",
+        "body": "Ce moniteur est l'une des interfaces de (RaaS) Risk as a Service. Le même moteur évalue portefeuilles, plateformes et contreparties via l'API, en renvoyant prévisions et explications avec chaque score."
+      },
+      "close": "Fermer les informations",
+      "closeAction": "Compris"
+    }
   },
   "footer": {
     "heading": "SureStack Risk Protocol",
