@@ -63,7 +63,7 @@ const Navigation = () => {
     // Nav items. `type` drives rendering: anchor → section jump, route → router link,
     // external → new tab, action → login/logout control.
     const navItems = [
-        { type: 'anchor', href: "#features", label: t('nav.features'), protected: false },
+        { type: 'route', to: '/thesis', label: t('nav.thesis'), protected: false },
         { type: 'route', to: '/risk', label: t('nav.risk'), protected: false },
         {
             type: 'anchor',

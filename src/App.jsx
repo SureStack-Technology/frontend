@@ -25,6 +25,7 @@ import Pricing from './components/sections/Pricing';
 
 import UserMaintenance from './pages/UserMaintenance';
 import RiskPage from './pages/RiskPage';
+import ThesisPage from './pages/ThesisPage';
 import NotFound from './pages/NotFound';
 
 import useAuthStore from './stores/useAuthStore';
@@ -88,6 +89,7 @@ const AppContent = () => {
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
                     <Route path="/risk" element={<RiskPage />} />
+                    <Route path="/thesis" element={<ThesisPage />} />
                     <Route
                         path="/dashboard"
                         element={<PrivateRoute element={Dashboard} />}

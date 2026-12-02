@@ -5,9 +5,12 @@
     "dashboard_title": "Risk Terminal & Live Monitoring | SureStack",
     "keywords": "crypto risk assessment, DeFi risk scoring, real-time crypto volatility, smart contract risk analysis, institutional digital asset protection, on-chain forensics, SureStack RISK protocol, crypto market monitoring",
     "risk_title": "Token Risk Monitor | SureStack",
-    "risk_description": "Live crypto token risk scores from the SureStack Assessment Engine."
+    "risk_description": "Live crypto token risk scores from the SureStack Assessment Engine.",
+    "thesis_title": "SureStack Thesis | Continuous and Programmable Risk Intelligence",
+    "thesis_description": "SureStack's thesis on risk intelligence as continuous, real-time, and programmable infrastructure for digital assets and tokenized finance."
   },
   "nav": {
+    "thesis": "Thesis",
     "risk": "Risk Monitor",
     "features": "Features",
     "pricing": "Pricing",

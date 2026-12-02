@@ -3,6 +3,10 @@
 ## Project
 Promotional marketing site + protected dashboard for SureStack (crypto risk analysis). React 19, Vite 8, Tailwind CSS v4, React Router v7, Zustand, Sanity CMS, Xano backend.
 
+## Content & positioning
+- Canonical narrative: `docs/surestack-thesis.md`; original Word file: `docs/SureStack-Thesis.docx`. Rendered at `/thesis` from `src/content/surestackThesis.js` — keep all three in sync.
+- Core thesis: risk intelligence is continuous, real-time, programmable infrastructure, not a one-time audit. SureStack compresses the cost of trust intermediation and serves B2B Risk-as-a-Service plus B2C tiers (Prime, Alpha, Atlas).
+
 # Critical Rules - Must follow
 ## Responses
 - Keep responses concise and to the point - unless user asks otherwise
