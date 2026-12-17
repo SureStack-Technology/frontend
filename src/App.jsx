@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useLayoutEffect } from "react";
 
 
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
@@ -60,6 +60,19 @@ const SystemRoute = ({ element: Element }) => {
   return user?.role === 'system' ? <Element /> : <Navigate to="/dashboard" replace />;
 };
 // ----------------------------------------
+
+// Reset scroll position on route changes. Hash navigations are left to the
+// section-scroll handler in Navigation so /#team still lands on the section.
+const ScrollToTop = () => {
+    const { pathname, hash } = useLocation();
+
+    useLayoutEffect(() => {
+        if (hash) return;
+        window.scrollTo(0, 0);
+    }, [pathname, hash]);
+
+    return null;
+};
 
 // Main Landing Page Component (combines all public sections)
 const LandingPage = () => (
@@ -125,6 +138,7 @@ const App = () => {
     return (
         <HelmetProvider>
             <Router>
+                <ScrollToTop />
                 <ParticleBackground theme={theme}/>
                 <AppContent />
             </Router>
